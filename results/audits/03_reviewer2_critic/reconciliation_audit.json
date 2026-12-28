@@ -1,33 +1,118 @@
 {
-  "project_dir": ".",
+  "schema_version": "3.0",
+  "stage": "03_reviewer2_critic",
+  "project_dir": "C:\\Users\\xerkx\\OneDrive\\Desktop\\bioinformatic\\github_portfolio\\rnaseq-batch-rescue-q1",
   "severity_counts": {
     "BLOCKER": 0,
     "MAJOR": 0,
-    "MINOR": 3
+    "MINOR": 8
+  },
+  "blockers": [],
+  "handoff_items": {
+    "tracked_file_sha256": {
+      "docs/PIPELINE_SPEC.md": "c02f1fea6daae3220aa6c70e10e473e0133bcdf5d64cef58ff5c425ae4bc2d3e",
+      "docs/STUDY_DESIGN.md": "9f4c3fa8169cf7052a87743d01f1910dca726093ce2860f0d51b9da4e8e48411",
+      "README.md": "4f7d3955dfd85b3aa14350d1d96ff50f7394fcbd2d093400f7dde9fb4b0dba27",
+      "results/figures/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results/figures/fig1_qc_pca_batch.png": "40cf7842949ff4bb9c7703d44c6db00b9a359f9d9a39e6027341ef9f1e7c6a6d",
+      "results/figures/fig1_qc_pca_batch.svg": "c3699ba6f0f68fafed11c76ee27c7da57cee813ec9b1726073295610bb1aa657",
+      "results/figures/fig2_naive_vs_rescued_volcano.png": "998cc9bf85531bd736378b5e7e08fa3862a4530eb24c87be200cf5d7f97612d4",
+      "results/figures/fig2_naive_vs_rescued_volcano.svg": "3e11f9ac43f7666cb8b93b4b1c4328c665b23da82249a6b9c6c0874701fe26f7",
+      "results/figures/fig3_top_degs_heatmap.png": "cf3a62b3634dec81a5a0a97a2bc4b510e8691b5c48abc30799a94f83026b27f1",
+      "results/figures/fig3_top_degs_heatmap.svg": "892fba8c6c3ce20bda47514f5d0fca5f567990fc3667703a9ee96d8c7086c7db",
+      "results/figures/fig4_pathway_enrichment_dotplot.png": "1b2c82b0ce26a927d371e7f71d88b2dae7681f8bd733f674276f7adccfbe2b1d",
+      "results/figures/fig4_pathway_enrichment_dotplot.svg": "ba290ad5b4a29a6414f802f605e6a5adb797cb8174b3c9a7c5e269143d2ffe42",
+      "results/figures/fig5_sexcheck_and_clinical_hypothesis.png": "324def2a27eeb68f9b8f7b47a3bfbd297191356f7ffc8ba9f06595f7c5806f93",
+      "results/figures/fig5_sexcheck_and_clinical_hypothesis.svg": "84a201a6068b0b5f361f0ec0e4da655c63a780a7c9ba418983137c78f0939648",
+      "results/report.html": "df3105d21435baa32c821c8873dd83610fae4cdb5ebb0150e53a735edb05fb0a",
+      "results/tables/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results/tables/audit_summary.json": "06a44208991c81d1634c38b39e693bc2a360017ac4c75338b124cb3d3e03454c",
+      "results/tables/clinical_hypothesis_summary.json": "251ab447a4b29b45ac449db918b7cc0e3f93878fb27f06d79f008d616f30731c",
+      "results/tables/deseq2_clinical_modelC_results.csv": "d2744bf2a7a2511dea68b31f6b9b0729afa0b679e891de1042183dc094cd5074",
+      "results/tables/deseq2_naive_results.csv": "3835fa383963932fc8d94b01a434cbb25fb0b7730fc3d7a974b3813e5ebf2b6e",
+      "results/tables/deseq2_rescued_results.csv": "34d17685f4054744bd41df58fbab9d4b377d3dbf90cab5bafefef9fd918f9874",
+      "results/tables/gsea_modelB_vs_modelC_comparison.csv": "c3884d558074f91344c27bfb2d0a7e5f9b991d9c459524e231073652c3e99bbf",
+      "results/tables/gsea_modelC_results.csv": "66908daf31a05cad739f91b54e00292d1fa52a5c727ac7e8ffb16f3feeee58a6",
+      "results/tables/gsea_rescued_results.csv": "8fab09ed2714de643525b9bafb550d62df4ee7d217aa42c59247d72bc6b3a917",
+      "results/tables/gsea_summary.json": "8675d5585ab61c0c4f309186ea620951bdbef723c2894785c821bc0a2156973a",
+      "results/tables/immune_signatures.csv": "b2d564dafaca3bb2456e48eaea8f0b2925bffe301dcd1a9a2a3d4ce31f20cb84",
+      "results/tables/model_comparison_summary.csv": "b8be8a17e6dbd0fa6f6af914bde2febdda5b140572380e6e45a3bfc6f9b647d5",
+      "results/tables/ora_rescued_results.csv": "4774bc47f59f949c6da18b7f49773c62ad3f7a5a62b5dcd87be8e046b7a3eee5",
+      "results/tables/qc_metrics.csv": "7e0c0b6ecc2c2daecd5ba2b2ab429e333c2564619dece8813679f61356f8e394",
+      "results/tables/sex_audit_results.csv": "300ddecd45df1afc2f6482c7b6528342813db836d25d9216fbc728877bc09f8b",
+      "src/01_fetch_and_audit.py": "84a8d1fbaa12e4bc49e7f5b4c4e8260710963d74407d11555a21778a54714921",
+      "src/02_qc_and_pca.py": "4571e04657ed90b1d3cfcfc31812f9f99a6bcdcc554cffe4cc0e5094e278cead",
+      "src/03_deseq2_comparison.py": "857e14258ee27c296336a36b538b6eb25fd382938425cff953d5b59f95984b3a",
+      "src/04_pathway_enrichment.py": "f806b8e5097e4554abe3122491c4ae2f27ba12ee8471024934dde753a5429c6b",
+      "src/04b_clinical_hypothesis_and_sexcheck.py": "2aacf0f79fc4c280e059cd1c988ed7c33bfd427398ad09c67f7d8157bbe2ebc7",
+      "src/05_build_report.py": "aeb3386969e5518eafa04e40f4f03f096252518e3aaa4af51c833d39c45d1b3f"
+    },
+    "unresolved_blockers": 0
+  },
+  "discovered_audit_ledgers": {
+    "stage1_forensics": [
+      "results/audits/01_metadata_forensics/metadata_forensics_report.json"
+    ],
+    "stage2_hypothesis": [
+      "results/audits/02_hypothesis_auditor/hypothesis_audit_report.json"
+    ],
+    "critic_reports": [
+      "results/audits/03_reviewer2_critic/reviewer2_critic_report.md"
+    ]
   },
   "issues": [
     {
       "severity": "MINOR",
       "category": "RAW_TABLE_ZERO_PERM_PVAL",
-      "file": "results\\tables\\gsea_rescued_results.csv",
-      "issue": "Column `NOM p-val` has 23 exact-zero permutation values (normal from gseapy, but must be formatted as `< 1/n_perm` in publication tables)."
+      "file": "results/tables/gsea_modelB_vs_modelC_comparison.csv",
+      "issue": "Column `FDR_B` has 12 exact-zero permutation values (format as `< 1/n_perm` in publication tables)."
     },
     {
       "severity": "MINOR",
       "category": "RAW_TABLE_ZERO_PERM_PVAL",
-      "file": "results\\tables\\gsea_rescued_results.csv",
-      "issue": "Column `FDR q-val` has 17 exact-zero permutation values (normal from gseapy, but must be formatted as `< 1/n_perm` in publication tables)."
+      "file": "results/tables/gsea_modelB_vs_modelC_comparison.csv",
+      "issue": "Column `FDR_C` has 11 exact-zero permutation values (format as `< 1/n_perm` in publication tables)."
     },
     {
       "severity": "MINOR",
       "category": "RAW_TABLE_ZERO_PERM_PVAL",
-      "file": "results\\tables\\gsea_rescued_results.csv",
-      "issue": "Column `FWER p-val` has 17 exact-zero permutation values (normal from gseapy, but must be formatted as `< 1/n_perm` in publication tables)."
+      "file": "results/tables/gsea_modelC_results.csv",
+      "issue": "Column `NOM p-val` has 20 exact-zero permutation values (format as `< 1/n_perm` in publication tables)."
+    },
+    {
+      "severity": "MINOR",
+      "category": "RAW_TABLE_ZERO_PERM_PVAL",
+      "file": "results/tables/gsea_modelC_results.csv",
+      "issue": "Column `FDR q-val` has 11 exact-zero permutation values (format as `< 1/n_perm` in publication tables)."
+    },
+    {
+      "severity": "MINOR",
+      "category": "RAW_TABLE_ZERO_PERM_PVAL",
+      "file": "results/tables/gsea_modelC_results.csv",
+      "issue": "Column `FWER p-val` has 11 exact-zero permutation values (format as `< 1/n_perm` in publication tables)."
+    },
+    {
+      "severity": "MINOR",
+      "category": "RAW_TABLE_ZERO_PERM_PVAL",
+      "file": "results/tables/gsea_rescued_results.csv",
+      "issue": "Column `NOM p-val` has 20 exact-zero permutation values (format as `< 1/n_perm` in publication tables)."
+    },
+    {
+      "severity": "MINOR",
+      "category": "RAW_TABLE_ZERO_PERM_PVAL",
+      "file": "results/tables/gsea_rescued_results.csv",
+      "issue": "Column `FDR q-val` has 12 exact-zero permutation values (format as `< 1/n_perm` in publication tables)."
+    },
+    {
+      "severity": "MINOR",
+      "category": "RAW_TABLE_ZERO_PERM_PVAL",
+      "file": "results/tables/gsea_rescued_results.csv",
+      "issue": "Column `FWER p-val` has 12 exact-zero permutation values (format as `< 1/n_perm` in publication tables)."
     }
   ],
   "figure_format_audit": {
     "fig1_qc_pca_batch": {
-      "png_kb": 542.2,
+      "png_kb": 542.5,
       "has_svg": true,
       "has_pdf": false
     },
@@ -42,12 +127,12 @@
       "has_pdf": false
     },
     "fig4_pathway_enrichment_dotplot": {
-      "png_kb": 346.7,
+      "png_kb": 636.6,
       "has_svg": true,
       "has_pdf": false
     },
     "fig5_sexcheck_and_clinical_hypothesis": {
-      "png_kb": 705.0,
+      "png_kb": 704.1,
       "has_svg": true,
       "has_pdf": false
     }
@@ -58,12 +143,53 @@
     "deseq2_clinical_modelC_results.csv": "d2744bf2a7a2511d",
     "deseq2_naive_results.csv": "3835fa383963932f",
     "deseq2_rescued_results.csv": "34d17685f4054744",
-    "gsea_rescued_results.csv": "bb03deef33d1d03e",
+    "gsea_modelB_vs_modelC_comparison.csv": "c3884d558074f913",
+    "gsea_modelC_results.csv": "66908daf31a05cad",
+    "gsea_rescued_results.csv": "8fab09ed2714de64",
+    "gsea_summary.json": "8675d5585ab61c0c",
     "immune_signatures.csv": "b2d564dafaca3bb2",
     "model_comparison_summary.csv": "b8be8a17e6dbd0fa",
     "ora_rescued_results.csv": "4774bc47f59f949c",
     "qc_metrics.csv": "7e0c0b6ecc2c2dae",
     "sex_audit_results.csv": "300ddecd45df1afc"
+  },
+  "tracked_file_sha256": {
+    "docs/PIPELINE_SPEC.md": "c02f1fea6daae3220aa6c70e10e473e0133bcdf5d64cef58ff5c425ae4bc2d3e",
+    "docs/STUDY_DESIGN.md": "9f4c3fa8169cf7052a87743d01f1910dca726093ce2860f0d51b9da4e8e48411",
+    "README.md": "4f7d3955dfd85b3aa14350d1d96ff50f7394fcbd2d093400f7dde9fb4b0dba27",
+    "results/figures/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/figures/fig1_qc_pca_batch.png": "40cf7842949ff4bb9c7703d44c6db00b9a359f9d9a39e6027341ef9f1e7c6a6d",
+    "results/figures/fig1_qc_pca_batch.svg": "c3699ba6f0f68fafed11c76ee27c7da57cee813ec9b1726073295610bb1aa657",
+    "results/figures/fig2_naive_vs_rescued_volcano.png": "998cc9bf85531bd736378b5e7e08fa3862a4530eb24c87be200cf5d7f97612d4",
+    "results/figures/fig2_naive_vs_rescued_volcano.svg": "3e11f9ac43f7666cb8b93b4b1c4328c665b23da82249a6b9c6c0874701fe26f7",
+    "results/figures/fig3_top_degs_heatmap.png": "cf3a62b3634dec81a5a0a97a2bc4b510e8691b5c48abc30799a94f83026b27f1",
+    "results/figures/fig3_top_degs_heatmap.svg": "892fba8c6c3ce20bda47514f5d0fca5f567990fc3667703a9ee96d8c7086c7db",
+    "results/figures/fig4_pathway_enrichment_dotplot.png": "1b2c82b0ce26a927d371e7f71d88b2dae7681f8bd733f674276f7adccfbe2b1d",
+    "results/figures/fig4_pathway_enrichment_dotplot.svg": "ba290ad5b4a29a6414f802f605e6a5adb797cb8174b3c9a7c5e269143d2ffe42",
+    "results/figures/fig5_sexcheck_and_clinical_hypothesis.png": "324def2a27eeb68f9b8f7b47a3bfbd297191356f7ffc8ba9f06595f7c5806f93",
+    "results/figures/fig5_sexcheck_and_clinical_hypothesis.svg": "84a201a6068b0b5f361f0ec0e4da655c63a780a7c9ba418983137c78f0939648",
+    "results/report.html": "df3105d21435baa32c821c8873dd83610fae4cdb5ebb0150e53a735edb05fb0a",
+    "results/tables/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/tables/audit_summary.json": "06a44208991c81d1634c38b39e693bc2a360017ac4c75338b124cb3d3e03454c",
+    "results/tables/clinical_hypothesis_summary.json": "251ab447a4b29b45ac449db918b7cc0e3f93878fb27f06d79f008d616f30731c",
+    "results/tables/deseq2_clinical_modelC_results.csv": "d2744bf2a7a2511dea68b31f6b9b0729afa0b679e891de1042183dc094cd5074",
+    "results/tables/deseq2_naive_results.csv": "3835fa383963932fc8d94b01a434cbb25fb0b7730fc3d7a974b3813e5ebf2b6e",
+    "results/tables/deseq2_rescued_results.csv": "34d17685f4054744bd41df58fbab9d4b377d3dbf90cab5bafefef9fd918f9874",
+    "results/tables/gsea_modelB_vs_modelC_comparison.csv": "c3884d558074f91344c27bfb2d0a7e5f9b991d9c459524e231073652c3e99bbf",
+    "results/tables/gsea_modelC_results.csv": "66908daf31a05cad739f91b54e00292d1fa52a5c727ac7e8ffb16f3feeee58a6",
+    "results/tables/gsea_rescued_results.csv": "8fab09ed2714de643525b9bafb550d62df4ee7d217aa42c59247d72bc6b3a917",
+    "results/tables/gsea_summary.json": "8675d5585ab61c0c4f309186ea620951bdbef723c2894785c821bc0a2156973a",
+    "results/tables/immune_signatures.csv": "b2d564dafaca3bb2456e48eaea8f0b2925bffe301dcd1a9a2a3d4ce31f20cb84",
+    "results/tables/model_comparison_summary.csv": "b8be8a17e6dbd0fa6f6af914bde2febdda5b140572380e6e45a3bfc6f9b647d5",
+    "results/tables/ora_rescued_results.csv": "4774bc47f59f949c6da18b7f49773c62ad3f7a5a62b5dcd87be8e046b7a3eee5",
+    "results/tables/qc_metrics.csv": "7e0c0b6ecc2c2daecd5ba2b2ab429e333c2564619dece8813679f61356f8e394",
+    "results/tables/sex_audit_results.csv": "300ddecd45df1afc2f6482c7b6528342813db836d25d9216fbc728877bc09f8b",
+    "src/01_fetch_and_audit.py": "84a8d1fbaa12e4bc49e7f5b4c4e8260710963d74407d11555a21778a54714921",
+    "src/02_qc_and_pca.py": "4571e04657ed90b1d3cfcfc31812f9f99a6bcdcc554cffe4cc0e5094e278cead",
+    "src/03_deseq2_comparison.py": "857e14258ee27c296336a36b538b6eb25fd382938425cff953d5b59f95984b3a",
+    "src/04_pathway_enrichment.py": "f806b8e5097e4554abe3122491c4ae2f27ba12ee8471024934dde753a5429c6b",
+    "src/04b_clinical_hypothesis_and_sexcheck.py": "2aacf0f79fc4c280e059cd1c988ed7c33bfd427398ad09c67f7d8157bbe2ebc7",
+    "src/05_build_report.py": "aeb3386969e5518eafa04e40f4f03f096252518e3aaa4af51c833d39c45d1b3f"
   },
   "ground_truth_snapshots": {
     "audit_summary.json": {
@@ -291,63 +417,79 @@
         }
       }
     },
-    "model_comparison_summary.csv": [
-      {
-        "metric": "total_genes_tested",
-        "value": 23247.0
-      },
-      {
-        "metric": "naive_total_degs",
-        "value": 578.0
-      },
-      {
-        "metric": "naive_up",
-        "value": 332.0
-      },
-      {
-        "metric": "naive_down",
-        "value": 246.0
-      },
-      {
-        "metric": "rescued_total_degs",
-        "value": 707.0
-      },
-      {
-        "metric": "rescued_up",
-        "value": 380.0
-      },
-      {
-        "metric": "rescued_down",
-        "value": 327.0
-      },
-      {
-        "metric": "shared_degs",
-        "value": 523.0
-      },
-      {
-        "metric": "naive_only_removed",
-        "value": 55.0
-      },
-      {
-        "metric": "naive_only_lost_padj",
-        "value": 35.0
-      },
-      {
-        "metric": "rescued_only_recovered",
-        "value": 184.0
-      },
-      {
-        "metric": "rescued_only_gained_padj",
-        "value": 169.0
-      },
-      {
-        "metric": "jaccard_index",
-        "value": 0.6864
-      },
-      {
-        "metric": "rescued_median_abs_lfc",
-        "value": 1.499
-      }
-    ]
+    "gsea_summary.json": {
+      "n_perm": 10000,
+      "perm_p_floor": 0.0001,
+      "ranking_metric": "signed Wald stat",
+      "gene_set_library": "MSigDB_Hallmark_2020",
+      "seed": 42,
+      "model_c_n_samples": 91,
+      "n_genes_ranked_B": 19844,
+      "n_genes_ranked_C": 19844,
+      "n_terms_tested": 50,
+      "sig_pathways_B": 35,
+      "sig_pathways_C": 32,
+      "conserved_sig_pathways": 26,
+      "modelB_only_sig": 9,
+      "modelC_only_sig": 6,
+      "direction_concordant_terms": 40,
+      "direction_concordance_pct": 80.0,
+      "nes_pearson_r": 0.7959,
+      "nes_spearman_rho": 0.7853,
+      "top_positive_modelC": [
+        {
+          "Term": "Myc Targets V1",
+          "NES": 3.28,
+          "FDR": 0.0
+        },
+        {
+          "Term": "E2F Targets",
+          "NES": 3.273,
+          "FDR": 0.0
+        },
+        {
+          "Term": "Myc Targets V2",
+          "NES": 2.558,
+          "FDR": 0.0
+        },
+        {
+          "Term": "G2-M Checkpoint",
+          "NES": 2.544,
+          "FDR": 0.0
+        },
+        {
+          "Term": "Oxidative Phosphorylation",
+          "NES": 2.317,
+          "FDR": 0.0
+        }
+      ],
+      "top_negative_modelC": [
+        {
+          "Term": "Complement",
+          "NES": -2.421,
+          "FDR": 0.0
+        },
+        {
+          "Term": "TNF-alpha Signaling via NF-kB",
+          "NES": -2.71,
+          "FDR": 0.0
+        },
+        {
+          "Term": "IL-6/JAK/STAT3 Signaling",
+          "NES": -2.802,
+          "FDR": 0.0
+        },
+        {
+          "Term": "Inflammatory Response",
+          "NES": -2.839,
+          "FDR": 0.0
+        },
+        {
+          "Term": "Interferon Gamma Response",
+          "NES": -3.502,
+          "FDR": 0.0
+        }
+      ]
+    }
   }
 }

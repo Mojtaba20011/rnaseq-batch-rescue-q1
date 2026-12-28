@@ -1,6 +1,6 @@
 # Reviewer #2 Hostile Critique & PI Oral Defense Report — `rnaseq-batch-rescue-q1` (`GSE161731`)
 
-**Audited Repository:** `rnaseq-batch-rescue-q1` (Final Post-Remediation Lock)  
+**Audited Repository:** `rnaseq-batch-rescue-q1` (`v1.1.0` — Final Post-Remediation Lock)  
 **Primary Reference Verified:** McClain et al., *Nature Communications* 12, 961 (17 Feb 2021), *"Dysregulated transcriptional responses to SARS-CoV-2 in the periphery"*, DOI: `10.1038/s41467-021-21289-y`, `PMID: 33597532`, `PMCID: PMC7889643`  
 **Official Data Verified:** NCBI GEO `GSE161731` (`GSE161731_counts.csv.gz` SHA-256 `185e342ad8b476d3`, `GSE161731_counts_key.csv.gz` SHA-256 `b43d4b253255deae`, `GSE161731_key.csv.gz` post-QC reference)  
 **Audit Inputs Verified:**
@@ -21,7 +21,7 @@
 | 4 | Unshrunk Wald NB-GLM Model A (`578`) vs. Model B (`707`); `+184` rescued, `55` pruned | `578`, `707`, `523` shared, `55` pruned (`35` lost `padj`), `184` rescued (`169` gained `padj`), `J = 0.6864` | `23,247` filtered genes (`padj < 0.05`, `\|LFC\| ≥ 1.0`) | Matches `model_comparison_summary.csv` & `src/03_deseq2_comparison.py` (`SLC1A7` pruned, `SEMA6D` rescued) | **VERIFIED** |
 | 5 | Sex-check flags `1` label swap & excludes `4` cross-contaminations → clean `n = 91` | `82` checked, `13` imputed, `1` swap, `4` excluded (`n = 91`) | `XIST` vs. `RPS4Y1/KDM5D/DDX3Y` | Confirmed on raw read counts (`DU18-02S0011675`: `2,042` `XIST`, `0` Y-chr; `434740/66/77/94` dual-positive in block `4347xx`) | **VERIFIED** |
 | 6 | Clean clinical Model C (`n = 91`) yields `582` DEGs & exposes `RNASE1` artifact | `582` DEGs (`211` shared with B, `r = 0.7522`); `RNASE1: +3.01 → -0.45 (padj = 0.622)` | `~ batch + sex_inferred + age_z + condition` (`n = 91`) | Matches `clinical_hypothesis_summary.json`; independently validated across Influenza & Bacterial cohorts in `GSE161731` | **VERIFIED** |
-| 7 | Pre-ranked GSEA (`1,000` permutations) & expressed-background ORA (`19,844` genes) | `35` Hallmark pathways (`FDR < 0.05`), floor `< 0.001` | `MSigDB_Hallmark_2020`, `seed=42` | Matches `src/04_pathway_enrichment.py` (`permutation_num=1000`, `background=bg_genes`) & `gsea_rescued_results.csv` | **VERIFIED** |
+| 7 | Pre-ranked GSEA (`10,000` perms, signed Wald `stat`) on both Model B (`n=95`) & Clean Model C (`n=91`) + expressed-BG ORA | Model B: `35` sig; Clean C: `32` sig; `26` conserved; NES `r = 0.7959`, `ρ = 0.7853`; floor `< 0.0001` | `MSigDB_Hallmark_2020`, `seed=42`, `19,844` ranked genes | Matches `src/04_pathway_enrichment.py` (`N_PERM = 10000`, `background=bg_genes`), `gsea_modelC_results.csv`, `gsea_modelB_vs_modelC_comparison.csv` & `report.html` | **VERIFIED** |
 | 8 | Non-circular LOGO `P5` deconvolution & strict `7/7` `ROBUST` classification (`Top 35`) | `6` `ROBUST` (`7/7`), `17` `CELL_COMP_DEPENDENT`, `10` `FRAGILE`, `2` `ARTIFACT` | Leave-One-Gene-Out Plasmablast score & `[20, 59]y` age window | Matches `top_genes_robustness.csv` & `report.html` badges with zero self-regression circularity | **VERIFIED** |
 
 ---
@@ -29,9 +29,9 @@
 ## 2. Four-Persona Hostile Audit (`BLOCKER = 0` / `MAJOR = 0`)
 
 ### Persona 1 — Biostatistician
-- **`[PASS]` Exact Parameter & Floor Parity:** `04_pathway_enrichment.py` executes `permutation_num=1000` (`seed=42`), matching `< 0.001` permutation floors in `report.html`, `README.md`, and `STUDY_DESIGN.md`. Unshrunk Wald log₂FCs are used and documented consistently across Models A, B, and C.
+- **`[PASS]` Exact Parameter & Floor Parity:** `04_pathway_enrichment.py` runs **after** `04b` with `N_PERM = 10000` (`seed=42`, ranked by signed Wald `stat`) on both Model B (`n = 95`, `35` sig) and Clean Model C (`n = 91`, `32` sig; `26` conserved, `40/50` [`80.0%`] direction match, NES Pearson `r = 0.7959`, Spearman `ρ = 0.7853`), matching `< 0.0001` permutation floors in `report.html`, `README.md`, and `STUDY_DESIGN.md`. Unshrunk Wald log₂FCs are used and justified consistently across nested Models A, B, and C for prior-free comparability.
 - **`[PASS]` Non-Circular Leave-One-Gene-Out (`LOGO`) Deconvolution:** Constituent markers of the Plasmablast score (`MZB1`, `JCHAIN`, `IGHG1`, `SEC11C`) are regressed against external 3-gene Leave-One-Gene-Out scores rather than self-containing averages, eliminating mathematical circularity while still confirming collapse (`padj = 0.113–0.462`).
-- **`[DOCUMENTED CAVEAT]` Asymmetric Age Support (`[20, 59]y`):** Only `12.2%` (`6/49`) of `CoV_other` controls fall inside `[20, 59]y` (vs. `71.7%` [`33/46`] of `COVID-19`; Mann-Whitney `p = 2.86e-15`). Handled rigorously by reserving `ROBUST (7/7)` strictly for genes remaining significant inside `[20, 59]y` (`IGHV1-24`, `PARP14`, `GBP5`, `GBP4`, `NDUFA1`, `NDUFS5`) and labeling narrow-window power drops (`DOCK4`, `STX11`, `SUB1`, `AFF1`) as `FRAGILE (AGE-WINDOW)`.
+- **`[DOCUMENTED CAVEAT]` Lack of Age Overlap / Positivity Violation (`[20, 59]y`):** Only `12.2%` (`6/49`) of `CoV_other` controls fall inside `[20, 59]y` (vs. `71.7%` [`33/46`] of `COVID-19`; Mann-Whitney `p = 2.86e-15`). This represents a genuine **positivity violation** requiring linear `age_z` extrapolation beyond `60y`. Handled rigorously by reserving `ROBUST (7/7)` strictly for genes remaining significant inside `[20, 59]y` (`IGHV1-24`, `PARP14`, `GBP5`, `GBP4`, `NDUFA1`, `NDUFS5`) and labeling narrow-window power drops (`DOCK4`, `STX11`, `SUB1`, `AFF1`) as `FRAGILE (AGE-WINDOW)`.
 
 ### Persona 2 — Wet-Lab / Molecular Biologist
 - **`[PASS]` Failed-Sequencing Library Removal & Uncrushed PCA:** Excluding `434741` (`1.63M` reads, `3.2%` of median) and `434482` (`11,320` detected genes, `54.2%` of median) matches McClain et al.'s `GSE161731_key.csv.gz` QC exclusions 100%, eliminating single-sample PCA hijacking and revealing clean biological separation on `PC2` (`Condition R² = 0.385` in Figure 1).
@@ -42,15 +42,15 @@
 - **`[PASS]` Multi-Cohort `RNASE1` Falsification & Untested Blind Spots:** `RNASE1` is rejected as a COVID-19 biomarker (`Model B +3.01 → Model C -0.45, padj = 0.622`), corroborated by high `RNASE1` in hospitalized patients, Influenza, and Bacterial pneumonia across full `GSE161731`. Unverifiable same-sex swaps (`M↔M`, `F↔F`) and unrecorded medications/RIN are explicitly disclosed.
 
 ### Persona 4 — Reproducibility & Software Engineer
-- **`[PASS]` Deterministic End-to-End Code-to-Figure-to-Report Sync:** Every figure (`fig1`–`fig5` PNG + SVG), CSV/JSON table, `report.html`, `README.md`, and `docs/` artifact is regenerated from `src/01`–`05` with exact `==` dependency pins in `requirements.txt` and `BLOCKER = 0, MAJOR = 0` in `reconciliation_audit.json`.
+- **`[PASS]` Deterministic End-to-End Code-to-Figure-to-Report Sync:** Every figure (`fig1`–`fig5` PNG + SVG), CSV/JSON table, `report.html`, `README.md`, and `docs/` artifact is regenerated via the unified single-command runner `run_pipeline.py` (`01→02→03→04b→04→05`, `Makefile` included) with exact `==` dependency pins in `requirements.txt`, GitHub Actions CI + Pages workflows, and `BLOCKER = 0, MAJOR = 0` in `reconciliation_audit.json`.
 
 ---
 
 ## 3. Citation & Biological Grounding Verification
 
 1. **McClain et al., *Nature Communications* 2021 (`PMID: 33597532`, `PMC7889643`):** Published official title is *"Dysregulated transcriptional responses to SARS-CoV-2 in the periphery"* (GEO series title includes *"support novel diagnostic approaches"*). Whole-blood `PAXgene` + `NuGEN AnyDeplete Globin` + `NovaSeq 6000` + `STAR v2.7.1a` provenance and Duke University undergraduate cohort (`Pro00082317`) enrollment directly ground our `n = 46` vs. `n = 49` cohort sizes and 25-year age gap.
-2. **Hallmark `Myc Targets V1` / `E2F Targets` / `Oxidative Phosphorylation` (`NES = +3.04 / +3.03 / +2.97`):** Properly interpreted in peripheral blood as metabolically active, proliferating antibody-secreting plasmablasts (`BIRC5`, `RRM2`, `MYBL2`, `MZB1`, `IGHG1` all classified `CELL_COMP_DEPENDENT` under `P5`) rather than generic viral transcription.
-3. **Muted `IL-6/JAK/STAT3` (`NES = -2.31`) & `TNF-alpha via NF-kB` (`NES = -2.36`):** Directly reproduces McClain et al. Fig. 3 showing muted peripheral IL-6/JAK/STAT inflammatory signaling in COVID-19 relative to seasonal coronavirus and influenza.
+2. **Hallmark `Myc Targets V1` / `E2F Targets` / `Oxidative Phosphorylation` (Clean Model C `NES = +3.28 / +3.27 / +2.32`):** Properly interpreted in peripheral blood as metabolically active, proliferating antibody-secreting plasmablasts (`BIRC5`, `RRM2`, `MYBL2`, `MZB1`, `IGHG1` all classified `CELL_COMP_DEPENDENT` under `P5`) rather than generic viral transcription.
+3. **Muted `IL-6/JAK/STAT3` (Clean Model C `NES = -2.80`) & `TNF-alpha via NF-kB` (`NES = -2.71`):** Directly reproduces McClain et al. Fig. 3 showing muted peripheral IL-6/JAK/STAT inflammatory signaling in COVID-19 relative to seasonal coronavirus and influenza.
 
 ---
 
@@ -87,5 +87,5 @@
 
 ## 5. Final Sign-Off Checkpoints (All Verified)
 
-- **Automated Reconciliation Gate (`reconcile_numbers.py`):** **`BLOCKER = 0` | `MAJOR = 0`** across code, tables, HTML report, SVG figures, GSEA permutations (`1,000`), ORA library (`MSigDB_Hallmark_2020`), pinned dependencies (`==`), and cross-report numbers.
+- **Automated Reconciliation Gate (`reconcile_numbers.py`):** **`BLOCKER = 0` | `MAJOR = 0`** across code, tables, HTML report, SVG figures, GSEA permutations (`10,000`, floor `< 0.0001`), ORA library (`MSigDB_Hallmark_2020`), pinned dependencies (`==`), and cross-report numbers.
 - **External Ground-Truth Parity:** 100% SHA-256 raw-file match to NCBI GEO `GSE161731` and cohort `n` parity (`46` COVID-19 vs. `49` Seasonal CoV) with McClain et al., *Nature Communications* (2021).
