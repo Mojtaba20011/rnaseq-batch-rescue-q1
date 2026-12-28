@@ -1,0 +1,72 @@
+name: CI — Syntax & Artifact Integrity
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Compile-check pipeline scripts
+        run: |
+          python -m py_compile \
+            run_pipeline.py \
+            src/01_fetch_and_audit.py \
+            src/02_qc_and_pca.py \
+            src/03_deseq2_comparison.py \
+            src/04b_clinical_hypothesis_and_sexcheck.py \
+            src/04_pathway_enrichment.py \
+            src/05_build_report.py
+
+      - name: Verify required tables, figures, and report formatting
+        run: |
+          python - <<'EOF'
+          from pathlib import Path
+          import sys
+
+          required = [
+              "results/tables/audit_summary.json",
+              "results/tables/deseq2_naive_results.csv",
+              "results/tables/deseq2_rescued_results.csv",
+              "results/tables/deseq2_clinical_modelC_results.csv",
+              "results/tables/gsea_rescued_results.csv",
+              "results/tables/gsea_modelC_results.csv",
+              "results/tables/gsea_modelB_vs_modelC_comparison.csv",
+              "results/tables/gsea_summary.json",
+              "results/tables/ora_rescued_results.csv",
+              "results/report.html",
+              "results/figures/fig1_qc_pca_batch.png",
+              "results/figures/fig1_qc_pca_batch.svg",
+              "results/figures/fig2_naive_vs_rescued_volcano.png",
+              "results/figures/fig2_naive_vs_rescued_volcano.svg",
+              "results/figures/fig3_top_degs_heatmap.png",
+              "results/figures/fig3_top_degs_heatmap.svg",
+              "results/figures/fig4_pathway_enrichment_dotplot.png",
+              "results/figures/fig4_pathway_enrichment_dotplot.svg",
+              "results/figures/fig5_sexcheck_and_clinical_hypothesis.png",
+              "results/figures/fig5_sexcheck_and_clinical_hypothesis.svg",
+          ]
+          missing = [p for p in required if not Path(p).exists()]
+          if missing:
+              print("Missing required artifacts:", missing)
+              sys.exit(1)
+
+          html = Path("results/report.html").read_text(encoding="utf-8")
+          for bad in ["<td>0.000</td>", "<td>0</td>", "<td>0.0</td>"]:
+              if bad in html:
+                  print(f"Found raw zero permutation p-value token in report.html: {bad}")
+                  sys.exit(1)
+
+          print("All CI syntax and artifact integrity checks passed.")
+          EOF
