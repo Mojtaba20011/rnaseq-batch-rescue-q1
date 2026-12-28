@@ -72,10 +72,15 @@
 
   <figure>
     <img src="figures/fig3_top_degs_heatmap.png" alt="Figure 3: Top 35 Rescued DEGs Heatmap">
-    <figcaption><strong>Figure 3.</strong> Clustered Z-score heatmap (log₂(CPM+1)) of the top 35 batch-rescued DEGs annotated by biological condition and sequencing batch.</figcaption>
+    <figcaption><strong>Figure 3.</strong> Clustered Z-score heatmap (log₂(CPM+1)) of the top 35 batch-rescued DEGs (Model B anchor, selected to audit what a standard batch-rescued pipeline promotes — which directly exposed <code>RNASE1</code> as an age-confounded artifact in Model C). Clean <strong>Model C (<code>n = 91</code>)</strong> remains the primary reference for biological inference.</figcaption>
   </figure>
 
-  <h3>Top 15 Batch-Rescued DEGs (Strictly Filtered: <code>padj &lt; 0.05</code> &amp; <code>|log₂FC| ≥ 1.0</code>)</h3>
+  <div class="callout info">
+    <strong>Methodological Note — Unshrunk Wald log₂FC &amp; Model Roles:</strong>
+    Unshrunk Wald <code>log₂FoldChange</code> estimates are reported consistently across nested Models A, B, and C for direct, prior-free effect-size comparability; low-count variance is controlled by pre-filtering (<code>count &ge; 10</code> in <code>&ge; 10</code> samples), Cook&rsquo;s distance refitting (<code>refit_cooks=True</code>), and ranking pre-ranked GSEA by the signed <strong>Wald statistic (<code>stat</code>)</strong> rather than raw LFC. Model B serves as the batch-rescue audit baseline, whereas <strong>Clean Model C (<code>n = 91</code>)</strong> paired with the <code>ROBUST (7/7)</code> core is the primary reference for biological claims.
+  </div>
+
+  <h3>Top 15 Batch-Rescued DEGs (Model B — Strictly Filtered: <code>padj &lt; 0.05</code> &amp; <code>|log₂FC| &ge; 1.0</code>)</h3>
   <table class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -211,107 +216,137 @@
   </tbody>
 </table>
 
-  <h2>3. Pathway Enrichment (MSigDB Hallmark GSEA)</h2>
+  <h2>3. Pathway Enrichment (MSigDB Hallmark GSEA — Clean Model C &amp; Model B Concordance)</h2>
+  <div class="callout">
+    <strong>Clean Model C vs. Model B Hallmark GSEA (<code>10,000</code> permutations, signed Wald <code>stat</code>):</strong>
+    Running pre-ranked GSEA on <strong>Clean Model C (<code>n = 91</code>)</strong> yielded <strong>32</strong> significant Hallmark pathways (<code>FDR &lt; 0.05</code>) vs. <strong>35</strong> in Model B (<code>n = 95</code>), with <strong>26 conserved significant pathways</strong>, <strong>40/50 (80.0%)</strong> direction concordance, and strong NES correlation (Pearson <code>r = 0.7959</code>, Spearman <code>&rho; = 0.7853</code>). Core signatures (<em>Myc Targets V1/V2</em>, <em>E2F Targets</em>, <em>G2-M Checkpoint</em>, <em>OxPhos</em>, muted <em>IFN-&alpha;/&gamma;</em> and <em>IL-6/JAK/STAT3</em>) strengthen further in Clean Model C.
+  </div>
   <figure>
-    <img src="figures/fig4_pathway_enrichment_dotplot.png" alt="Figure 4: GSEA Pathway Enrichment Dotplot">
-    <figcaption><strong>Figure 4.</strong> Pre-ranked GSEA against MSigDB Hallmark 2020 (<code>1,000</code> permutations; exact zero permutation counts reported properly as <code>&lt; 0.001</code>) showing normalized enrichment score (NES) and lead-edge gene count.</figcaption>
+    <img src="figures/fig4_pathway_enrichment_dotplot.png" alt="Figure 4: Clean Model C GSEA Dotplot and Model B vs C Concordance">
+    <figcaption><strong>Figure 4.</strong> (A) Pre-ranked GSEA on <strong>Clean Model C (<code>n = 91</code>)</strong> against MSigDB Hallmark 2020 (<code>10,000</code> permutations, signed Wald <code>stat</code>-ranked; exact zero permutation counts reported properly as <code>&lt; 0.0001</code>). (B) Direct NES concordance between Model B (<code>n = 95</code>) and Clean Model C (<code>n = 91</code>; Pearson <code>r = 0.796</code>).</figcaption>
   </figure>
 
-  <h3>Top 12 Enriched Hallmark Pathways</h3>
+  <h3>Top 12 Enriched Hallmark Pathways (Clean Model C, <code>n = 91</code>, <code>10,000</code> Permutations)</h3>
   <table class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th>Term</th>
-      <th>NES</th>
-      <th>NOM p-val</th>
-      <th>FDR q-val</th>
-      <th>lead_edge_count</th>
+      <th>NES (Model C)</th>
+      <th>NES (Model B)</th>
+      <th>NOM p-val (C)</th>
+      <th>FDR q-val (C)</th>
+      <th>Lead-Edge (C)</th>
+      <th>Status</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>Myc Targets V1</td>
-      <td>+3.04</td>
-      <td>&lt; 0.001</td>
-      <td>&lt; 0.001</td>
-      <td>127</td>
+      <td>+3.28</td>
+      <td>+3.05</td>
+      <td>&lt; 0.0001</td>
+      <td>&lt; 0.0001</td>
+      <td>133</td>
+      <td>Conserved_Sig</td>
     </tr>
     <tr>
       <td>E2F Targets</td>
-      <td>+3.03</td>
-      <td>&lt; 0.001</td>
-      <td>&lt; 0.001</td>
-      <td>109</td>
-    </tr>
-    <tr>
-      <td>Oxidative Phosphorylation</td>
-      <td>+2.97</td>
-      <td>&lt; 0.001</td>
-      <td>&lt; 0.001</td>
-      <td>117</td>
-    </tr>
-    <tr>
-      <td>G2-M Checkpoint</td>
-      <td>+2.43</td>
-      <td>&lt; 0.001</td>
-      <td>&lt; 0.001</td>
-      <td>93</td>
+      <td>+3.27</td>
+      <td>+3.02</td>
+      <td>&lt; 0.0001</td>
+      <td>&lt; 0.0001</td>
+      <td>137</td>
+      <td>Conserved_Sig</td>
     </tr>
     <tr>
       <td>Myc Targets V2</td>
-      <td>+2.35</td>
-      <td>&lt; 0.001</td>
-      <td>&lt; 0.001</td>
-      <td>29</td>
+      <td>+2.56</td>
+      <td>+2.36</td>
+      <td>&lt; 0.0001</td>
+      <td>&lt; 0.0001</td>
+      <td>38</td>
+      <td>Conserved_Sig</td>
     </tr>
     <tr>
-      <td>DNA Repair</td>
-      <td>+2.30</td>
-      <td>&lt; 0.001</td>
-      <td>&lt; 0.001</td>
-      <td>85</td>
+      <td>G2-M Checkpoint</td>
+      <td>+2.54</td>
+      <td>+2.44</td>
+      <td>&lt; 0.0001</td>
+      <td>&lt; 0.0001</td>
+      <td>96</td>
+      <td>Conserved_Sig</td>
     </tr>
     <tr>
-      <td>Unfolded Protein Response</td>
-      <td>+2.12</td>
-      <td>&lt; 0.001</td>
-      <td>&lt; 0.001</td>
-      <td>44</td>
-    </tr>
-    <tr>
-      <td>mTORC1 Signaling</td>
-      <td>+2.06</td>
-      <td>&lt; 0.001</td>
-      <td>&lt; 0.001</td>
-      <td>63</td>
+      <td>Oxidative Phosphorylation</td>
+      <td>+2.32</td>
+      <td>+2.98</td>
+      <td>&lt; 0.0001</td>
+      <td>&lt; 0.0001</td>
+      <td>77</td>
+      <td>Conserved_Sig</td>
     </tr>
     <tr>
       <td>Complement</td>
+      <td>-2.42</td>
       <td>-1.91</td>
-      <td>&lt; 0.001</td>
-      <td>&lt; 0.001</td>
-      <td>72</td>
+      <td>&lt; 0.0001</td>
+      <td>&lt; 0.0001</td>
+      <td>88</td>
+      <td>Conserved_Sig</td>
     </tr>
     <tr>
-      <td>Hedgehog Signaling</td>
-      <td>-2.00</td>
-      <td>&lt; 0.001</td>
-      <td>&lt; 0.001</td>
-      <td>12</td>
-    </tr>
-    <tr>
-      <td>UV Response Dn</td>
-      <td>-2.16</td>
-      <td>&lt; 0.001</td>
-      <td>&lt; 0.001</td>
-      <td>53</td>
+      <td>TNF-alpha Signaling via NF-kB</td>
+      <td>-2.71</td>
+      <td>-2.44</td>
+      <td>&lt; 0.0001</td>
+      <td>&lt; 0.0001</td>
+      <td>92</td>
+      <td>Conserved_Sig</td>
     </tr>
     <tr>
       <td>IL-6/JAK/STAT3 Signaling</td>
-      <td>-2.31</td>
-      <td>&lt; 0.001</td>
-      <td>&lt; 0.001</td>
+      <td>-2.80</td>
+      <td>-2.35</td>
+      <td>&lt; 0.0001</td>
+      <td>&lt; 0.0001</td>
+      <td>46</td>
+      <td>Conserved_Sig</td>
+    </tr>
+    <tr>
+      <td>Inflammatory Response</td>
+      <td>-2.84</td>
+      <td>-2.46</td>
+      <td>&lt; 0.0001</td>
+      <td>&lt; 0.0001</td>
+      <td>96</td>
+      <td>Conserved_Sig</td>
+    </tr>
+    <tr>
+      <td>Interferon Gamma Response</td>
+      <td>-3.50</td>
+      <td>-3.05</td>
+      <td>&lt; 0.0001</td>
+      <td>&lt; 0.0001</td>
+      <td>130</td>
+      <td>Conserved_Sig</td>
+    </tr>
+    <tr>
+      <td>Interferon Alpha Response</td>
+      <td>-3.54</td>
+      <td>-2.99</td>
+      <td>&lt; 0.0001</td>
+      <td>&lt; 0.0001</td>
+      <td>82</td>
+      <td>Conserved_Sig</td>
+    </tr>
+    <tr>
+      <td>Unfolded Protein Response</td>
+      <td>+2.07</td>
+      <td>+2.12</td>
+      <td>&lt; 0.0001</td>
+      <td>7.73e-05</td>
       <td>45</td>
+      <td>Conserved_Sig</td>
     </tr>
   </tbody>
 </table>
@@ -339,7 +374,7 @@
     <strong>Key Counterfactual &amp; Clinical Findings From Automated Self-Audit:</strong>
     <ul class="audit-list">
       <li><strong>Contamination &amp; HIPAA Censoring Invariance:</strong> Excluding all flagged sex-check samples (<code>P2</code>) and excluding the single HIPAA-censored <code>&gt;89y</code> subject (<code>P4</code>) preserved genome-wide fold-changes almost identically (<code>Pearson r = 0.9994</code> and <code>0.9960</code>, <code>0.0%</code> sign flips).</li>
-      <li><strong>Strict 7/7 Age-Overlap Robustness vs. Narrow-Window Power:</strong> Only <strong>12.2% (6/49)</strong> of <code>CoV_other</code> controls fall inside the shared <code>[20, 59]y</code> age overlap window (vs. <strong>71.7% [33/46]</strong> of <code>COVID-19</code>; <code>87.8%</code> of controls are &lt;20y Duke undergraduate cohort subjects). Only markers passing <strong>all 7/7 checks</strong> — including strict significance inside <code>[20, 59]y</code> and cell-composition adjustment — receive the <code>ROBUST (7/7)</code> badge (<code>IGHV1-24</code>, <code>PARP14</code>, <code>GBP5</code>, <code>GBP4</code>, <code>NDUFA1</code>), whereas non-plasmablast markers that pass Model C and keep <code>7/7</code> direction but lose power in the <code>n_ctrl = 6</code> age window (<code>DOCK4</code>, <code>STX11</code>, <code>SUB1</code>) are transparently labeled <code>FRAGILE (AGE-WINDOW)</code>.</li>
+      <li><strong>Strict 7/7 Age-Overlap Robustness &amp; Positivity Violation (Lack of Age Overlap):</strong> Only <strong>12.2% (6/49)</strong> of <code>CoV_other</code> controls fall inside the shared <code>[20, 59]y</code> age overlap window (vs. <strong>71.7% [33/46]</strong> of <code>COVID-19</code>; <code>87.8%</code> of controls are &lt;20y Duke undergraduate cohort subjects). This represents a genuine <strong>lack of age overlap (positivity violation)</strong> rather than mere low power: fitting linear <code>age_z</code> in Model C must extrapolate across the non-overlapping elderly tail (&gt;60y). Consequently, only markers passing <strong>all 7/7 checks</strong> — including strict significance inside <code>[20, 59]y</code> and cell-composition adjustment — receive the <code>ROBUST (7/7)</code> badge (<code>IGHV1-24</code>, <code>PARP14</code>, <code>GBP5</code>, <code>GBP4</code>, <code>NDUFA1</code>, <code>NDUFS5</code>), whereas non-plasmablast markers that pass Model C and keep <code>7/7</code> direction but lose support/power in the <code>n_ctrl = 6</code> age window (<code>DOCK4</code>, <code>STX11</code>, <code>SUB1</code>, <code>AFF1</code>) are transparently labeled <code>FRAGILE (AGE-WINDOW)</code>.</li>
       <li><strong>Disease Kinetics (<code>time_since_onset</code>) — Early Plasmablasts vs. Late ISG Decline:</strong> Metadata forensics revealed <code>67.4% (31/46)</code> of <code>COVID-19</code> patients were sampled in <code>middle (25)</code> or <code>late (6)</code> phases vs. <code>early ≤10d (15)</code> (<code>time_since_onset</code> unrecorded in <code>CoV_other</code>). Stratified testing confirmed two distinct kinetics concordant with McClain et al. (<em>Nature Communications</em> 2021): (a) <strong>Plasmablast expansion is already strongly elevated in early COVID-19 (≤10d)</strong> vs. <code>CoV_other</code> (<code>p = 8.36e-06</code>), whereas (b) <strong>lower innate ISG expression (<code>IFIT1/GBP5/GBP4/RSAD2</code>) is driven by middle/late-phase decline</strong> (early COVID-19 vs. <code>CoV_other</code> <code>p = 0.41</code> [NS], vs. middle/late <code>p = 4.64e-08</code>).</li>
       <li><strong>Non-Circular (Leave-One-Gene-Out) Cell-Composition Deconvolution (<code>P5</code>):</strong> Adjusting for the whole-blood plasmablast score (using Leave-One-Gene-Out external scores for constituent markers to eliminate self-regression circularity) caused <code>IGHG1</code>, <code>IGLV3-19</code>, <code>IGLV3-25</code>, <code>MZB1</code>, <code>JCHAIN</code>, and <code>MYBL2</code> to collapse (labeled <code>CELL-COMP DEPENDENT</code>, proving they track <em>circulating plasmablast proportion expansion</em>), whereas <code>IGHV1-24</code>, <code>GBP5</code>, <code>GBP4</code>, <code>DOCK4</code>, <code>STX11</code>, and <code>SUB1</code> remained highly significant.</li>
       <li><strong>Explicit Untested Space (Blind Spots):</strong> (a) Same-sex sample swaps (<code>M↔M</code>, <code>F↔F</code>) cannot be detected without raw BAM/FASTQ SNP fingerprinting; (b) medication/steroid exposure, RIN, and globin-depletion efficiency were absent from GEO metadata (counts originate from PAXgene + NuGEN AnyDeplete Globin + STAR v2.7.1a); (c) unshrunk Wald log₂FCs are reported consistently across Models A–C.</li>

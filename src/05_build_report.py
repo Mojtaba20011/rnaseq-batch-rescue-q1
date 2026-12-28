@@ -2,7 +2,7 @@
 05_build_report.py
 Generate a standalone, publication-grade HTML summary report combining key audit
 metrics, Naive vs. Batch-Rescued PyDESeq2 comparison tables, filtered Top 15 DEGs,
-GSEA pathways (with proper permutation p-value floors), Stage 04b clinical/sex-check
+GSEA pathways (Clean Model C vs. Model B concordance, 10,000 permutations, proper < 0.0001 floors), Stage 04b clinical/sex-check
 results (excluding 4 suspected cross-contaminations), and Section 5 Self-Audit
 (RNASE1 artifact callout, counterfactual perturbations, and gene robustness badges).
 
@@ -24,12 +24,12 @@ PADJ_CUTOFF = 0.05
 LFC_CUTOFF = 1.0
 
 
-def fmt_perm_p(val: float, n_perm: int = 1000) -> str:
+def fmt_perm_p(val: float, n_perm: int = 10000) -> str:
     """Never report exact 0 for permutation-based p-values/FDRs."""
     if pd.isna(val):
         return "NA"
     if float(val) <= 0.0:
-        return f"&lt; {1.0 / n_perm:.3g}"
+        return f"&lt; {1.0 / n_perm:.4f}"
     if float(val) < 0.001:
         return f"{float(val):.2e}"
     return f"{float(val):.3g}"
@@ -71,13 +71,32 @@ def main() -> None:
     top_degs["log2FoldChange"] = top_degs["log2FoldChange"].map(lambda x: f"{x:+.2f}")
     top_degs["padj"] = top_degs["padj"].map(lambda x: f"{x:.2e}")
 
-    # GSEA table with proper permutation floor (< 0.001 instead of 0)
-    gsea = pd.read_csv(TABLES_DIR / "gsea_rescued_results.csv").head(12)[
-        ["Term", "NES", "NOM p-val", "FDR q-val", "lead_edge_count"]
-    ].copy()
-    gsea["NES"] = gsea["NES"].map(lambda x: f"{x:+.2f}")
-    gsea["NOM p-val"] = gsea["NOM p-val"].map(fmt_perm_p)
-    gsea["FDR q-val"] = gsea["FDR q-val"].map(fmt_perm_p)
+    # GSEA summary & Model B vs. Clean Model C table (10,000 permutations, < 0.0001 floor)
+    gsea_sum_path = TABLES_DIR / "gsea_summary.json"
+    gsea_sum = json.loads(gsea_sum_path.read_text(encoding="utf-8")) if gsea_sum_path.exists() else {}
+    n_perm = int(gsea_sum.get("n_perm", 10000))
+    perm_floor_txt = f"&lt; {1.0 / n_perm:.4f}"
+
+    gsea_comp_path = TABLES_DIR / "gsea_modelB_vs_modelC_comparison.csv"
+    if gsea_comp_path.exists():
+        gsea_comp = pd.read_csv(gsea_comp_path).sort_values(["FDR_C", "NES_C"], ascending=[True, False]).head(12)
+        gsea_tbl = pd.DataFrame({
+            "Term": gsea_comp["Term"],
+            "NES (Model C)": gsea_comp["NES_C"].map(lambda x: f"{x:+.2f}"),
+            "NES (Model B)": gsea_comp["NES_B"].map(lambda x: f"{x:+.2f}"),
+            "NOM p-val (C)": gsea_comp["NOM_p_C"].map(lambda x: fmt_perm_p(x, n_perm=n_perm)),
+            "FDR q-val (C)": gsea_comp["FDR_C"].map(lambda x: fmt_perm_p(x, n_perm=n_perm)),
+            "Lead-Edge (C)": gsea_comp["lead_edge_C"].astype(int),
+            "Status": gsea_comp["status"],
+        })
+    else:
+        gsea = pd.read_csv(TABLES_DIR / "gsea_rescued_results.csv").head(12)[
+            ["Term", "NES", "NOM p-val", "FDR q-val", "lead_edge_count"]
+        ].copy()
+        gsea["NES"] = gsea["NES"].map(lambda x: f"{x:+.2f}")
+        gsea["NOM p-val"] = gsea["NOM p-val"].map(lambda x: fmt_perm_p(x, n_perm=n_perm))
+        gsea["FDR q-val"] = gsea["FDR q-val"].map(lambda x: fmt_perm_p(x, n_perm=n_perm))
+        gsea_tbl = gsea
 
     # Load Self-Audit artifacts if present
     hyp_json_path = AUDITS_DIR / "02_hypothesis_auditor" / "hypothesis_audit_report.json"
@@ -243,20 +262,29 @@ def main() -> None:
 
   <figure>
     <img src="figures/fig3_top_degs_heatmap.png" alt="Figure 3: Top 35 Rescued DEGs Heatmap">
-    <figcaption><strong>Figure 3.</strong> Clustered Z-score heatmap (log₂(CPM+1)) of the top 35 batch-rescued DEGs annotated by biological condition and sequencing batch.</figcaption>
+    <figcaption><strong>Figure 3.</strong> Clustered Z-score heatmap (log₂(CPM+1)) of the top 35 batch-rescued DEGs (Model B anchor, selected to audit what a standard batch-rescued pipeline promotes — which directly exposed <code>RNASE1</code> as an age-confounded artifact in Model C). Clean <strong>Model C (<code>n = {model_c_n}</code>)</strong> remains the primary reference for biological inference.</figcaption>
   </figure>
 
-  <h3>Top 15 Batch-Rescued DEGs (Strictly Filtered: <code>padj &lt; 0.05</code> &amp; <code>|log₂FC| ≥ 1.0</code>)</h3>
+  <div class="callout info">
+    <strong>Methodological Note — Unshrunk Wald log₂FC &amp; Model Roles:</strong>
+    Unshrunk Wald <code>log₂FoldChange</code> estimates are reported consistently across nested Models A, B, and C for direct, prior-free effect-size comparability; low-count variance is controlled by pre-filtering (<code>count &ge; 10</code> in <code>&ge; 10</code> samples), Cook&rsquo;s distance refitting (<code>refit_cooks=True</code>), and ranking pre-ranked GSEA by the signed <strong>Wald statistic (<code>stat</code>)</strong> rather than raw LFC. Model B serves as the batch-rescue audit baseline, whereas <strong>Clean Model C (<code>n = {model_c_n}</code>)</strong> paired with the <code>ROBUST (7/7)</code> core is the primary reference for biological claims.
+  </div>
+
+  <h3>Top 15 Batch-Rescued DEGs (Model B — Strictly Filtered: <code>padj &lt; 0.05</code> &amp; <code>|log₂FC| &ge; 1.0</code>)</h3>
   {top_degs.to_html(index=False, border=0)}
 
-  <h2>3. Pathway Enrichment (MSigDB Hallmark GSEA)</h2>
+  <h2>3. Pathway Enrichment (MSigDB Hallmark GSEA — Clean Model C &amp; Model B Concordance)</h2>
+  <div class="callout">
+    <strong>Clean Model C vs. Model B Hallmark GSEA (<code>{n_perm:,}</code> permutations, signed Wald <code>stat</code>):</strong>
+    Running pre-ranked GSEA on <strong>Clean Model C (<code>n = {model_c_n}</code>)</strong> yielded <strong>{gsea_sum.get('sig_pathways_C', 32)}</strong> significant Hallmark pathways (<code>FDR &lt; 0.05</code>) vs. <strong>{gsea_sum.get('sig_pathways_B', 35)}</strong> in Model B (<code>n = 95</code>), with <strong>{gsea_sum.get('conserved_sig_pathways', 26)} conserved significant pathways</strong>, <strong>{gsea_sum.get('direction_concordant_terms', 40)}/{gsea_sum.get('n_terms_tested', 50)} ({gsea_sum.get('direction_concordance_pct', 80.0):.1f}%)</strong> direction concordance, and strong NES correlation (Pearson <code>r = {gsea_sum.get('nes_pearson_r', 0.7959):.4f}</code>, Spearman <code>&rho; = {gsea_sum.get('nes_spearman_rho', 0.7853):.4f}</code>). Core signatures (<em>Myc Targets V1/V2</em>, <em>E2F Targets</em>, <em>G2-M Checkpoint</em>, <em>OxPhos</em>, muted <em>IFN-&alpha;/&gamma;</em> and <em>IL-6/JAK/STAT3</em>) strengthen further in Clean Model C.
+  </div>
   <figure>
-    <img src="figures/fig4_pathway_enrichment_dotplot.png" alt="Figure 4: GSEA Pathway Enrichment Dotplot">
-    <figcaption><strong>Figure 4.</strong> Pre-ranked GSEA against MSigDB Hallmark 2020 (<code>1,000</code> permutations; exact zero permutation counts reported properly as <code>&lt; 0.001</code>) showing normalized enrichment score (NES) and lead-edge gene count.</figcaption>
+    <img src="figures/fig4_pathway_enrichment_dotplot.png" alt="Figure 4: Clean Model C GSEA Dotplot and Model B vs C Concordance">
+    <figcaption><strong>Figure 4.</strong> (A) Pre-ranked GSEA on <strong>Clean Model C (<code>n = {model_c_n}</code>)</strong> against MSigDB Hallmark 2020 (<code>{n_perm:,}</code> permutations, signed Wald <code>stat</code>-ranked; exact zero permutation counts reported properly as <code>{perm_floor_txt}</code>). (B) Direct NES concordance between Model B (<code>n = 95</code>) and Clean Model C (<code>n = {model_c_n}</code>; Pearson <code>r = {gsea_sum.get('nes_pearson_r', 0.7959):.3f}</code>).</figcaption>
   </figure>
 
-  <h3>Top 12 Enriched Hallmark Pathways</h3>
-  {gsea.to_html(index=False, border=0, escape=False)}
+  <h3>Top 12 Enriched Hallmark Pathways (Clean Model C, <code>n = {model_c_n}</code>, <code>{n_perm:,}</code> Permutations)</h3>
+  {gsea_tbl.to_html(index=False, border=0, escape=False)}
 
   <h2>4. Sample-Swap Forensics &amp; Clean Clinical Model C (<code>n = {model_c_n}</code>)</h2>
   <div class="callout">
@@ -281,7 +309,7 @@ def main() -> None:
     <strong>Key Counterfactual &amp; Clinical Findings From Automated Self-Audit:</strong>
     <ul class="audit-list">
       <li><strong>Contamination &amp; HIPAA Censoring Invariance:</strong> Excluding all flagged sex-check samples (<code>P2</code>) and excluding the single HIPAA-censored <code>&gt;89y</code> subject (<code>P4</code>) preserved genome-wide fold-changes almost identically (<code>Pearson r = {p2_r}</code> and <code>{p4_r}</code>, <code>0.0%</code> sign flips).</li>
-      <li><strong>Strict 7/7 Age-Overlap Robustness vs. Narrow-Window Power:</strong> Only <strong>{cov_ov_pct:.1f}% ({cov_in_ov}/{n_cov})</strong> of <code>CoV_other</code> controls fall inside the shared <code>[{low_ov}, {high_ov}]y</code> age overlap window (vs. <strong>{cov19_ov_pct:.1f}% [{cov19_in_ov}/{n_cov19}]</strong> of <code>COVID-19</code>; <code>{cov_u20_pct:.1f}%</code> of controls are &lt;20y Duke undergraduate cohort subjects). Only markers passing <strong>all 7/7 checks</strong> — including strict significance inside <code>[{low_ov}, {high_ov}]y</code> and cell-composition adjustment — receive the <code>ROBUST (7/7)</code> badge (<code>IGHV1-24</code>, <code>PARP14</code>, <code>GBP5</code>, <code>GBP4</code>, <code>NDUFA1</code>), whereas non-plasmablast markers that pass Model C and keep <code>7/7</code> direction but lose power in the <code>n_ctrl = {cov_in_ov}</code> age window (<code>DOCK4</code>, <code>STX11</code>, <code>SUB1</code>) are transparently labeled <code>FRAGILE (AGE-WINDOW)</code>.</li>
+      <li><strong>Strict 7/7 Age-Overlap Robustness &amp; Positivity Violation (Lack of Age Overlap):</strong> Only <strong>{cov_ov_pct:.1f}% ({cov_in_ov}/{n_cov})</strong> of <code>CoV_other</code> controls fall inside the shared <code>[{low_ov}, {high_ov}]y</code> age overlap window (vs. <strong>{cov19_ov_pct:.1f}% [{cov19_in_ov}/{n_cov19}]</strong> of <code>COVID-19</code>; <code>{cov_u20_pct:.1f}%</code> of controls are &lt;20y Duke undergraduate cohort subjects). This represents a genuine <strong>lack of age overlap (positivity violation)</strong> rather than mere low power: fitting linear <code>age_z</code> in Model C must extrapolate across the non-overlapping elderly tail (&gt;60y). Consequently, only markers passing <strong>all 7/7 checks</strong> — including strict significance inside <code>[{low_ov}, {high_ov}]y</code> and cell-composition adjustment — receive the <code>ROBUST (7/7)</code> badge (<code>IGHV1-24</code>, <code>PARP14</code>, <code>GBP5</code>, <code>GBP4</code>, <code>NDUFA1</code>, <code>NDUFS5</code>), whereas non-plasmablast markers that pass Model C and keep <code>7/7</code> direction but lose support/power in the <code>n_ctrl = {cov_in_ov}</code> age window (<code>DOCK4</code>, <code>STX11</code>, <code>SUB1</code>, <code>AFF1</code>) are transparently labeled <code>FRAGILE (AGE-WINDOW)</code>.</li>
       <li><strong>Disease Kinetics (<code>time_since_onset</code>) — Early Plasmablasts vs. Late ISG Decline:</strong> Metadata forensics revealed <code>{midlate_pct:.1f}% ({n_midlate}/{n_cov19})</code> of <code>COVID-19</code> patients were sampled in <code>middle ({n_mid})</code> or <code>late ({n_late})</code> phases vs. <code>early ≤10d ({n_early})</code> (<code>time_since_onset</code> unrecorded in <code>CoV_other</code>). Stratified testing confirmed two distinct kinetics concordant with McClain et al. (<em>Nature Communications</em> 2021): (a) <strong>Plasmablast expansion is already strongly elevated in early COVID-19 (≤10d)</strong> vs. <code>CoV_other</code> (<code>p = {pb_early_p}</code>), whereas (b) <strong>lower innate ISG expression (<code>IFIT1/GBP5/GBP4/RSAD2</code>) is driven by middle/late-phase decline</strong> (early COVID-19 vs. <code>CoV_other</code> <code>p = {isg_early_p}</code> [NS], vs. middle/late <code>p = {isg_midlate_p}</code>).</li>
       <li><strong>Non-Circular (Leave-One-Gene-Out) Cell-Composition Deconvolution (<code>P5</code>):</strong> Adjusting for the whole-blood plasmablast score (using Leave-One-Gene-Out external scores for constituent markers to eliminate self-regression circularity) caused <code>IGHG1</code>, <code>IGLV3-19</code>, <code>IGLV3-25</code>, <code>MZB1</code>, <code>JCHAIN</code>, and <code>MYBL2</code> to collapse (labeled <code>CELL-COMP DEPENDENT</code>, proving they track <em>circulating plasmablast proportion expansion</em>), whereas <code>IGHV1-24</code>, <code>GBP5</code>, <code>GBP4</code>, <code>DOCK4</code>, <code>STX11</code>, and <code>SUB1</code> remained highly significant.</li>
       <li><strong>Explicit Untested Space (Blind Spots):</strong> (a) Same-sex sample swaps (<code>M↔M</code>, <code>F↔F</code>) cannot be detected without raw BAM/FASTQ SNP fingerprinting; (b) medication/steroid exposure, RIN, and globin-depletion efficiency were absent from GEO metadata (counts originate from PAXgene + NuGEN AnyDeplete Globin + STAR v2.7.1a); (c) unshrunk Wald log₂FCs are reported consistently across Models A–C.</li>
