@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Large bioinformatics raw files
+data/raw/*.gz
+data/raw/*.fastq*
+data/raw/*.fq*
+data/raw/*.bam
+data/raw/*.bai
+data/raw/*.sam
+data/raw/*.vcf.gz
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

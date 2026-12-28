@@ -1,0 +1,7 @@
+perturbation,rationale,covariates,n_case,n_control,n_degs_padj05_lfc1,n_degs_padj05_lfc05,status
+P0_BatchOnly_Full,Reference OLS batch-only model (mirrors Model B),['batch'],46,49,106,1263,COMPLETED
+P1_FullClinical_AllSamples,Full clinical covariates (batch + sex + age) on all samples,"['batch', '_sex_use', '_age_num']",46,49,198,1881,COMPLETED
+P2_DropFlaggedSamples,Exclude 5 flagged sex-mismatch/cross-contamination samples,"['batch', '_sex_use', '_age_num']",45,45,189,1801,COMPLETED
+P3_SharedAgeOverlap,"Restrict strictly to shared age window [20, 59]y to eliminate linear extrapolation","['batch', '_sex_use', '_age_num']",33,6,479,2249,COMPLETED
+P4_DropCensoredAge,Exclude 1 HIPAA-censored (>89y) samples to test censoring sensitivity,"['batch', '_sex_use', '_age_num']",45,49,186,2120,COMPLETED
+P5_AdjustCellComp_Plasmablasts,"Add dominant cell-composition proxy (Plasmablasts, Leave-One-Gene-Out for constituent markers) to test cell-proportion vs. cell-intrinsic expression","['batch', '_sex_use', '_age_num', 'Plasmablasts']",46,49,181,1394,COMPLETED

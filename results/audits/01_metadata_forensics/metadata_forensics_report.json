@@ -1,0 +1,360 @@
+{
+  "metadata_file": "data/raw/GSE161731_counts_key.csv.gz",
+  "raw_rows": 198,
+  "raw_columns": [
+    "rna_id",
+    "subject_id",
+    "age",
+    "gender",
+    "race",
+    "cohort",
+    "time_since_onset",
+    "hospitalized",
+    "batch"
+  ],
+  "string_hygiene_issues": {
+    "age": {
+      "censored_numeric_strings": {
+        ">89": 1
+      }
+    },
+    "gender": {
+      "explicit_nan_count": 21
+    },
+    "time_since_onset": {
+      "explicit_nan_count": 121
+    },
+    "hospitalized": {
+      "explicit_nan_count": 121
+    }
+  },
+  "filtered_conditions": [
+    "COVID-19",
+    "CoV other"
+  ],
+  "rows_in_target_conditions": 138,
+  "id_alignment": {
+    "count_matrix_columns": 201,
+    "raw_metadata_unique_samples": 198,
+    "matched_raw_samples": 198,
+    "orphan_count_columns_not_in_raw_meta": [
+      "DU09-02S0000150_batch2",
+      "DU09-02S0000154_batch2",
+      "DU09-02S0000158_batch2"
+    ],
+    "orphan_raw_meta_not_in_counts": [],
+    "matched_target_condition_samples": 138
+  },
+  "author_qc_reference_diff": {
+    "reference_file": "data/raw/GSE161731_key.csv.gz",
+    "reference_rows": 195,
+    "target_samples_excluded_by_authors": [
+      "434482",
+      "434741"
+    ]
+  },
+  "pseudoreplication": {
+    "subject_col": "subject_id",
+    "total_rows": 138,
+    "unique_subjects": 97,
+    "subjects_with_multiple_samples": 22,
+    "excess_replicate_rows": 41,
+    "max_samples_per_subject": 7,
+    "status": "WARNING_PSEUDOREPLICATION_DETECTED"
+  },
+  "evaluated_unique_samples": 97,
+  "categorical_confounder_tests": [
+    {
+      "column": "batch",
+      "n_evaluated": 97,
+      "contingency_table": {
+        "1": {
+          "COVID-19": 34,
+          "CoV other": 40
+        },
+        "2": {
+          "COVID-19": 12,
+          "CoV other": 11
+        }
+      },
+      "complete_confounding": false,
+      "test": "Fisher_exact",
+      "odds_ratio": 0.7791666666666667,
+      "p_value": 0.6391277987304711,
+      "status": "PASS_BALANCED"
+    },
+    {
+      "column": "gender",
+      "n_evaluated": 83,
+      "contingency_table": {
+        "Female": {
+          "COVID-19": 22,
+          "CoV other": 21
+        },
+        "Male": {
+          "COVID-19": 24,
+          "CoV other": 16
+        }
+      },
+      "complete_confounding": false,
+      "test": "Fisher_exact",
+      "odds_ratio": 0.6984126984126984,
+      "p_value": 0.5088649995939822,
+      "status": "PASS_BALANCED"
+    },
+    {
+      "column": "race",
+      "n_evaluated": 97,
+      "contingency_table": {
+        "Asian": {
+          "COVID-19": 6,
+          "CoV other": 10
+        },
+        "Black/African American": {
+          "COVID-19": 9,
+          "CoV other": 6
+        },
+        "Native Hawaiian/Pacific Islander": {
+          "COVID-19": 1,
+          "CoV other": 1
+        },
+        "Other/More than one race": {
+          "COVID-19": 0,
+          "CoV other": 1
+        },
+        "Unknown/Not reported": {
+          "COVID-19": 1,
+          "CoV other": 0
+        },
+        "White": {
+          "COVID-19": 29,
+          "CoV other": 33
+        }
+      },
+      "complete_confounding": false,
+      "test": "Chi2_contingency",
+      "chi2": 3.6099242361741326,
+      "dof": 5,
+      "p_value": 0.6068238308991972,
+      "status": "PASS_BALANCED"
+    },
+    {
+      "column": "hospitalized",
+      "n_evaluated": 46,
+      "contingency_table": {
+        "No": {
+          "COVID-19": 35
+        },
+        "Yes": {
+          "COVID-19": 11
+        }
+      },
+      "status": "DEGENERATE_SINGLE_LEVEL"
+    },
+    {
+      "column": "time_since_onset",
+      "n_evaluated": 46,
+      "contingency_table": {
+        "early": {
+          "COVID-19": 15
+        },
+        "late": {
+          "COVID-19": 6
+        },
+        "middle": {
+          "COVID-19": 25
+        }
+      },
+      "status": "DEGENERATE_SINGLE_LEVEL"
+    }
+  ],
+  "numeric_confounder_tests": [
+    {
+      "column": "age",
+      "n_evaluated": 97,
+      "n_censored_values": 1,
+      "group_stats": {
+        "COVID-19": {
+          "n": 46,
+          "mean": 45.06521739130435,
+          "median": 34.0,
+          "sd": 18.43475241543421,
+          "min": 20.0,
+          "max": 90.0,
+          "q25": 29.25,
+          "q75": 60.0
+        },
+        "CoV other": {
+          "n": 51,
+          "mean": 19.941176470588236,
+          "median": 18.0,
+          "sd": 7.049572369174977,
+          "min": 18.0,
+          "max": 59.0,
+          "q25": 18.0,
+          "q75": 18.5
+        }
+      },
+      "test": "MannWhitneyU",
+      "statistic": 2282.0,
+      "p_value": 1.4147436205320384e-16,
+      "abs_mean_difference": 25.124040920716116,
+      "shared_overlap_window": [
+        20.0,
+        59.0
+      ],
+      "samples_in_overlap_window": {
+        "COVID-19": {
+          "count": 33,
+          "pct": 71.7
+        },
+        "CoV other": {
+          "count": 6,
+          "pct": 11.8
+        }
+      },
+      "status": "MAJOR_CONFOUNDER"
+    }
+  ],
+  "genetic_sex_check": {
+    "status": "COMPLETED",
+    "markers_used": {
+      "X": [
+        "XIST"
+      ],
+      "Y": [
+        "RPS4Y1",
+        "KDM5D",
+        "DDX3Y",
+        "UTY",
+        "EIF1AY"
+      ]
+    },
+    "thresholds_log2cpm": {
+      "xist": 3.67,
+      "y_median": 2.164
+    },
+    "n_samples_audited": 97,
+    "flag_counts": {
+      "CONCORDANT": 78,
+      "IMPUTED_MISSING": 14,
+      "FLAG_DUAL_POSITIVE_CONTAMINATION": 4,
+      "FLAG_SEX_MISMATCH": 1
+    },
+    "flagged_samples": [
+      {
+        "sample_id": "DU18-02S0011675",
+        "reported_sex": "Male",
+        "xist_log2cpm": 5.162,
+        "y_median_log2cpm": 0.0,
+        "inferred_sex_status": "Female",
+        "sex_audit_flag": "FLAG_SEX_MISMATCH"
+      },
+      {
+        "sample_id": "434740",
+        "reported_sex": "Male",
+        "xist_log2cpm": 5.81,
+        "y_median_log2cpm": 3.565,
+        "inferred_sex_status": "Dual_Positive_Suspected_Contamination",
+        "sex_audit_flag": "FLAG_DUAL_POSITIVE_CONTAMINATION"
+      },
+      {
+        "sample_id": "434766",
+        "reported_sex": "Female",
+        "xist_log2cpm": 5.985,
+        "y_median_log2cpm": 2.318,
+        "inferred_sex_status": "Dual_Positive_Suspected_Contamination",
+        "sex_audit_flag": "FLAG_DUAL_POSITIVE_CONTAMINATION"
+      },
+      {
+        "sample_id": "434794",
+        "reported_sex": "Male",
+        "xist_log2cpm": 7.492,
+        "y_median_log2cpm": 4.607,
+        "inferred_sex_status": "Dual_Positive_Suspected_Contamination",
+        "sex_audit_flag": "FLAG_DUAL_POSITIVE_CONTAMINATION"
+      },
+      {
+        "sample_id": "434777",
+        "reported_sex": "Female",
+        "xist_log2cpm": 6.708,
+        "y_median_log2cpm": 4.173,
+        "inferred_sex_status": "Dual_Positive_Suspected_Contamination",
+        "sex_audit_flag": "FLAG_DUAL_POSITIVE_CONTAMINATION"
+      }
+    ]
+  },
+  "library_qc_and_pca_outliers": {
+    "status": "WARNING_QC_OUTLIERS_DETECTED",
+    "median_total_reads": 50900656,
+    "median_detected_genes": 20900,
+    "n_flagged_libraries": 6,
+    "flagged_libraries": [
+      {
+        "sample_id": "DU18-02S0011619",
+        "total_reads": 37313705,
+        "depth_pct_of_median": 73.3,
+        "detected_genes": 13336,
+        "complexity_pct_of_median": 63.8,
+        "pc1_z": 0.47,
+        "pc2_z": 2.6,
+        "library_qc_flag": "FLAG_LOW_LIBRARY_COMPLEXITY"
+      },
+      {
+        "sample_id": "DU18-02S0011639",
+        "total_reads": 65192743,
+        "depth_pct_of_median": 128.1,
+        "detected_genes": 13764,
+        "complexity_pct_of_median": 65.9,
+        "pc1_z": 0.4,
+        "pc2_z": 1.33,
+        "library_qc_flag": "FLAG_LOW_LIBRARY_COMPLEXITY"
+      },
+      {
+        "sample_id": "434741",
+        "total_reads": 1632403,
+        "depth_pct_of_median": 3.2,
+        "detected_genes": 12621,
+        "complexity_pct_of_median": 60.4,
+        "pc1_z": -9.42,
+        "pc2_z": 0.07,
+        "library_qc_flag": "FLAG_LOW_LIBRARY_DEPTH;FLAG_LOW_LIBRARY_COMPLEXITY;FLAG_EXTREME_PCA_OUTLIER"
+      },
+      {
+        "sample_id": "DU09-02S0000144",
+        "total_reads": 56834872,
+        "depth_pct_of_median": 111.7,
+        "detected_genes": 13567,
+        "complexity_pct_of_median": 64.9,
+        "pc1_z": 0.03,
+        "pc2_z": 0.53,
+        "library_qc_flag": "FLAG_LOW_LIBRARY_COMPLEXITY"
+      },
+      {
+        "sample_id": "434735",
+        "total_reads": 43299067,
+        "depth_pct_of_median": 85.1,
+        "detected_genes": 13552,
+        "complexity_pct_of_median": 64.8,
+        "pc1_z": -0.02,
+        "pc2_z": -0.43,
+        "library_qc_flag": "FLAG_LOW_LIBRARY_COMPLEXITY"
+      },
+      {
+        "sample_id": "434482",
+        "total_reads": 40986006,
+        "depth_pct_of_median": 80.5,
+        "detected_genes": 11320,
+        "complexity_pct_of_median": 54.2,
+        "pc1_z": -0.19,
+        "pc2_z": 4.43,
+        "library_qc_flag": "FLAG_LOW_LIBRARY_COMPLEXITY"
+      }
+    ]
+  },
+  "untested_blind_spots": [
+    "Same-sex sample swaps (Female<->Female or Male<->Male) CANNOT be detected by XIST/Y-chr expression; requires SNP fingerprinting (e.g., Somalier/VerifyBamID) from BAM/FASTQ.",
+    "Unmeasured clinical confounders (medication/steroids, disease severity, days since symptom onset, comorbidities) are NOT audited unless explicitly present in metadata.",
+    "RNA quality metrics (RIN, DV200, globin/rRNA depletion efficiency, library prep kit lot) are NOT verified unless provided as metadata columns."
+  ]
+}

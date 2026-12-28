@@ -1,0 +1,15 @@
+metric,value
+total_genes_tested,23247.0
+naive_total_degs,578.0
+naive_up,332.0
+naive_down,246.0
+rescued_total_degs,707.0
+rescued_up,380.0
+rescued_down,327.0
+shared_degs,523.0
+naive_only_removed,55.0
+naive_only_lost_padj,35.0
+rescued_only_recovered,184.0
+rescued_only_gained_padj,169.0
+jaccard_index,0.6864
+rescued_median_abs_lfc,1.499

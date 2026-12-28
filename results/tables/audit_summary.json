@@ -1,0 +1,63 @@
+{
+  "geo_accession": "GSE161731",
+  "raw_genes": 60675,
+  "raw_counts_samples": 201,
+  "raw_meta_rows": 198,
+  "unmatched_counts_cols": [
+    "DU09-02S0000150_batch2",
+    "DU09-02S0000154_batch2",
+    "DU09-02S0000158_batch2"
+  ],
+  "unmatched_meta_rows": [],
+  "target_cohorts": [
+    "COVID-19",
+    "CoV other"
+  ],
+  "samples_before_dedup": 138,
+  "pseudoreplicates_removed": 41,
+  "unique_subjects_pre_qc": 97,
+  "qc_failed_samples_removed": 2,
+  "qc_failed_sample_ids": [
+    "434482",
+    "434741"
+  ],
+  "qc_failed_details": [
+    {
+      "rna_id": "434482",
+      "subject_id": "B4E5B1",
+      "cohort": "CoV other",
+      "batch": "Batch_2",
+      "raw_total_reads": 40986006,
+      "raw_detected_genes": 11320,
+      "reason": "low_transcriptomic_complexity (<12k detected genes)"
+    },
+    {
+      "rna_id": "434741",
+      "subject_id": "613015",
+      "cohort": "CoV other",
+      "batch": "Batch_2",
+      "raw_total_reads": 1632403,
+      "raw_detected_genes": 12621,
+      "reason": "low_library_depth (<5M reads)"
+    }
+  ],
+  "min_raw_library_reads": 5000000,
+  "min_raw_detected_genes": 12000,
+  "unique_subjects_final": 95,
+  "filtered_genes": 23247,
+  "min_count_threshold": 10,
+  "min_samples_threshold": 10,
+  "contingency_table": {
+    "COVID19": {
+      "Batch_1": 34,
+      "Batch_2": 12
+    },
+    "CoV_other": {
+      "Batch_1": 40,
+      "Batch_2": 9
+    }
+  },
+  "fisher_exact_or": 0.6375,
+  "fisher_exact_p": 0.460026,
+  "hgnc_mapped_genes": 19908
+}

@@ -1,0 +1,162 @@
+{
+  "sex_audit": {
+    "reported_checked": 82,
+    "missing_imputed": 13,
+    "mismatches_found": 5,
+    "excluded_suspected_contaminations": 4,
+    "excluded_sample_ids": [
+      "434740",
+      "434766",
+      "434794",
+      "434777"
+    ],
+    "label_swaps_corrected": 1,
+    "label_swap_sample_ids": [
+      "DU18-02S0011675"
+    ],
+    "y_genes_used": [
+      "RPS4Y1",
+      "KDM5D",
+      "DDX3Y"
+    ],
+    "sex_by_condition_fisher_p": 0.2053
+  },
+  "age_confounder": {
+    "covid19_median": 34.0,
+    "covid19_mean": 45.1,
+    "cov_other_median": 18.0,
+    "cov_other_mean": 20.2,
+    "mann_whitney_p": 2.8579622813533114e-15
+  },
+  "model_b_vs_c": {
+    "model_b_formula": "~ batch + condition",
+    "model_c_formula": "~ batch + sex_inferred + age_z + condition",
+    "model_c_n_samples": 91,
+    "model_b_degs": 707,
+    "model_c_degs": 582,
+    "shared_bc_degs": 211,
+    "lfc_pearson_r": 0.7522,
+    "lfc_spearman_rho": 0.6978,
+    "key_genes": {
+      "MZB1": {
+        "lfc_modelB": 1.989,
+        "padj_modelB": 1.07745982079267e-11,
+        "lfc_modelC": 1.112,
+        "padj_modelC": 0.01203126411301144
+      },
+      "IGHG1": {
+        "lfc_modelB": 2.492,
+        "padj_modelB": 3.5999367707109336e-13,
+        "lfc_modelC": 1.794,
+        "padj_modelC": 0.00038642762036574673
+      },
+      "JCHAIN": {
+        "lfc_modelB": 2.031,
+        "padj_modelB": 1.3454230980071917e-09,
+        "lfc_modelC": 1.28,
+        "padj_modelC": 0.013289283078679829
+      },
+      "GBP5": {
+        "lfc_modelB": -1.441,
+        "padj_modelB": 2.2294693993159685e-11,
+        "lfc_modelC": -1.625,
+        "padj_modelC": 2.29574729775074e-07
+      },
+      "GBP4": {
+        "lfc_modelB": -1.18,
+        "padj_modelB": 5.252142773812507e-11,
+        "lfc_modelC": -1.38,
+        "padj_modelC": 1.0176706422508374e-07
+      },
+      "IGHV1-24": {
+        "lfc_modelB": 3.088,
+        "padj_modelB": 1.1542372510844375e-15,
+        "lfc_modelC": 3.022,
+        "padj_modelC": 1.676578006915267e-07
+      },
+      "RNASE1": {
+        "lfc_modelB": 3.009,
+        "padj_modelB": 1.2979551922810595e-09,
+        "lfc_modelC": -0.446,
+        "padj_modelC": 0.6224224148859869
+      }
+    }
+  },
+  "immune_signatures": {
+    "Plasmablasts": {
+      "genes": [
+        "MZB1",
+        "JCHAIN",
+        "IGHG1",
+        "SEC11C"
+      ],
+      "mean_covid19": 0.491,
+      "mean_cov_other": -0.502,
+      "p_value": 9.500118406881756e-07,
+      "mean_early_covid19": 0.688,
+      "p_early_vs_cov_other": 8.362636080720031e-06,
+      "mean_midlate_covid19": 0.395,
+      "p_midlate_vs_cov_other": 0.00016803892641978444
+    },
+    "Antiviral / ISG": {
+      "genes": [
+        "IFIT1",
+        "GBP5",
+        "GBP4",
+        "RSAD2"
+      ],
+      "mean_covid19": -0.402,
+      "mean_cov_other": 0.411,
+      "p_value": 7.157725358998563e-06,
+      "mean_early_covid19": 0.15,
+      "p_early_vs_cov_other": 0.4125376845211093,
+      "mean_midlate_covid19": -0.67,
+      "p_midlate_vs_cov_other": 4.642703634210385e-08
+    },
+    "T-Cells": {
+      "genes": [
+        "CD3D",
+        "CD3E",
+        "CD247",
+        "TRAC"
+      ],
+      "mean_covid19": 0.365,
+      "mean_cov_other": -0.373,
+      "p_value": 2.867980150042884e-07,
+      "mean_early_covid19": 0.298,
+      "p_early_vs_cov_other": 0.001180289738701604,
+      "mean_midlate_covid19": 0.398,
+      "p_midlate_vs_cov_other": 1.4375032424018433e-06
+    },
+    "Monocytes": {
+      "genes": [
+        "CD14",
+        "LYZ",
+        "S100A9",
+        "CSF1R"
+      ],
+      "mean_covid19": -0.127,
+      "mean_cov_other": 0.13,
+      "p_value": 0.004773085155190069,
+      "mean_early_covid19": 0.11,
+      "p_early_vs_cov_other": 0.4839679335840945,
+      "mean_midlate_covid19": -0.242,
+      "p_midlate_vs_cov_other": 0.0009038852293432317
+    },
+    "Neutrophils": {
+      "genes": [
+        "FCGR3B",
+        "CXCR2",
+        "CSF3R",
+        "NAMPT"
+      ],
+      "mean_covid19": -0.265,
+      "mean_cov_other": 0.271,
+      "p_value": 0.0018853011778036173,
+      "mean_early_covid19": -0.2,
+      "p_early_vs_cov_other": 0.09773323144893284,
+      "mean_midlate_covid19": -0.297,
+      "p_midlate_vs_cov_other": 0.0018870279412302943
+    }
+  }
+}

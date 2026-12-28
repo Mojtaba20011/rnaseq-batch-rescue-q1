@@ -1,0 +1,358 @@
+{
+  "primary_model_audited": "ModelB",
+  "n_flagged_samples_tested": 5,
+  "cross_model_concordance": [
+    {
+      "comparison": "ModelA_vs_ModelB",
+      "n_common_genes": 23247,
+      "n_deg_ModelA": 578,
+      "n_deg_ModelB": 707,
+      "n_shared": 523,
+      "only_in_ModelA": 55,
+      "only_in_ModelB": 184,
+      "jaccard": 0.6864,
+      "lfc_pearson_r": 0.9712,
+      "lfc_spearman_rho": 0.9769,
+      "sign_flips_in_A_degs": 0,
+      "sign_flip_pct_in_A_degs": 0.0,
+      "top20_retained_in_B": "20/20",
+      "top20_same_direction_in_B": "20/20"
+    },
+    {
+      "comparison": "ModelA_vs_ModelC",
+      "n_common_genes": 23247,
+      "n_deg_ModelA": 578,
+      "n_deg_ModelC": 582,
+      "n_shared": 217,
+      "only_in_ModelA": 361,
+      "only_in_ModelC": 365,
+      "jaccard": 0.2301,
+      "lfc_pearson_r": 0.7439,
+      "lfc_spearman_rho": 0.697,
+      "sign_flips_in_A_degs": 13,
+      "sign_flip_pct_in_A_degs": 2.25,
+      "top20_retained_in_B": "15/20",
+      "top20_same_direction_in_B": "20/20"
+    },
+    {
+      "comparison": "ModelB_vs_ModelC",
+      "n_common_genes": 23247,
+      "n_deg_ModelB": 707,
+      "n_deg_ModelC": 582,
+      "n_shared": 211,
+      "only_in_ModelB": 496,
+      "only_in_ModelC": 371,
+      "jaccard": 0.1957,
+      "lfc_pearson_r": 0.7522,
+      "lfc_spearman_rho": 0.6978,
+      "sign_flips_in_A_degs": 13,
+      "sign_flip_pct_in_A_degs": 1.84,
+      "top20_retained_in_B": "15/20",
+      "top20_same_direction_in_B": "20/20"
+    }
+  ],
+  "threshold_sensitivity": {
+    "ModelA": [
+      {
+        "padj": 0.05,
+        "abs_lfc": 0.5,
+        "n_degs": 1834
+      },
+      {
+        "padj": 0.05,
+        "abs_lfc": 1.0,
+        "n_degs": 578
+      },
+      {
+        "padj": 0.05,
+        "abs_lfc": 1.5,
+        "n_degs": 234
+      },
+      {
+        "padj": 0.01,
+        "abs_lfc": 0.5,
+        "n_degs": 1342
+      },
+      {
+        "padj": 0.01,
+        "abs_lfc": 1.0,
+        "n_degs": 397
+      },
+      {
+        "padj": 0.01,
+        "abs_lfc": 1.5,
+        "n_degs": 168
+      }
+    ],
+    "ModelB": [
+      {
+        "padj": 0.05,
+        "abs_lfc": 0.5,
+        "n_degs": 1947
+      },
+      {
+        "padj": 0.05,
+        "abs_lfc": 1.0,
+        "n_degs": 707
+      },
+      {
+        "padj": 0.05,
+        "abs_lfc": 1.5,
+        "n_degs": 353
+      },
+      {
+        "padj": 0.01,
+        "abs_lfc": 0.5,
+        "n_degs": 1380
+      },
+      {
+        "padj": 0.01,
+        "abs_lfc": 1.0,
+        "n_degs": 453
+      },
+      {
+        "padj": 0.01,
+        "abs_lfc": 1.5,
+        "n_degs": 223
+      }
+    ],
+    "ModelC": [
+      {
+        "padj": 0.05,
+        "abs_lfc": 0.5,
+        "n_degs": 1619
+      },
+      {
+        "padj": 0.05,
+        "abs_lfc": 1.0,
+        "n_degs": 582
+      },
+      {
+        "padj": 0.05,
+        "abs_lfc": 1.5,
+        "n_degs": 253
+      },
+      {
+        "padj": 0.01,
+        "abs_lfc": 0.5,
+        "n_degs": 1081
+      },
+      {
+        "padj": 0.01,
+        "abs_lfc": 1.0,
+        "n_degs": 400
+      },
+      {
+        "padj": 0.01,
+        "abs_lfc": 1.5,
+        "n_degs": 167
+      }
+    ]
+  },
+  "perturbation_runs": [
+    {
+      "perturbation": "P0_BatchOnly_Full",
+      "rationale": "Reference OLS batch-only model (mirrors Model B)",
+      "covariates": [
+        "batch"
+      ],
+      "n_case": 46,
+      "n_control": 49,
+      "n_degs_padj05_lfc1": 106,
+      "n_degs_padj05_lfc05": 1263,
+      "status": "COMPLETED"
+    },
+    {
+      "perturbation": "P1_FullClinical_AllSamples",
+      "rationale": "Full clinical covariates (batch + sex + age) on all samples",
+      "covariates": [
+        "batch",
+        "_sex_use",
+        "_age_num"
+      ],
+      "n_case": 46,
+      "n_control": 49,
+      "n_degs_padj05_lfc1": 198,
+      "n_degs_padj05_lfc05": 1881,
+      "status": "COMPLETED"
+    },
+    {
+      "perturbation": "P2_DropFlaggedSamples",
+      "rationale": "Exclude 5 flagged sex-mismatch/cross-contamination samples",
+      "covariates": [
+        "batch",
+        "_sex_use",
+        "_age_num"
+      ],
+      "n_case": 45,
+      "n_control": 45,
+      "n_degs_padj05_lfc1": 189,
+      "n_degs_padj05_lfc05": 1801,
+      "status": "COMPLETED"
+    },
+    {
+      "perturbation": "P3_SharedAgeOverlap",
+      "rationale": "Restrict strictly to shared age window [20, 59]y to eliminate linear extrapolation",
+      "covariates": [
+        "batch",
+        "_sex_use",
+        "_age_num"
+      ],
+      "n_case": 33,
+      "n_control": 6,
+      "n_degs_padj05_lfc1": 479,
+      "n_degs_padj05_lfc05": 2249,
+      "status": "COMPLETED"
+    },
+    {
+      "perturbation": "P4_DropCensoredAge",
+      "rationale": "Exclude 1 HIPAA-censored (>89y) samples to test censoring sensitivity",
+      "covariates": [
+        "batch",
+        "_sex_use",
+        "_age_num"
+      ],
+      "n_case": 45,
+      "n_control": 49,
+      "n_degs_padj05_lfc1": 186,
+      "n_degs_padj05_lfc05": 2120,
+      "status": "COMPLETED"
+    },
+    {
+      "perturbation": "P5_AdjustCellComp_Plasmablasts",
+      "rationale": "Add dominant cell-composition proxy (Plasmablasts, Leave-One-Gene-Out for constituent markers) to test cell-proportion vs. cell-intrinsic expression",
+      "covariates": [
+        "batch",
+        "_sex_use",
+        "_age_num",
+        "Plasmablasts"
+      ],
+      "n_case": 46,
+      "n_control": 49,
+      "n_degs_padj05_lfc1": 181,
+      "n_degs_padj05_lfc05": 1394,
+      "status": "COMPLETED"
+    }
+  ],
+  "perturbation_comparisons_vs_reference": [
+    {
+      "comparison": "P1_FullClinical_AllSamples_vs_P0_BatchOnly_Full",
+      "n_common_genes": 23247,
+      "n_deg_P1_FullClinical_AllSamples": 198,
+      "n_deg_P0_BatchOnly_Full": 106,
+      "n_shared": 69,
+      "only_in_P1_FullClinical_AllSamples": 129,
+      "only_in_P0_BatchOnly_Full": 37,
+      "jaccard": 0.2936,
+      "lfc_pearson_r": 0.7731,
+      "lfc_spearman_rho": 0.7256,
+      "sign_flips_in_A_degs": 2,
+      "sign_flip_pct_in_A_degs": 1.01,
+      "top20_retained_in_B": "9/20",
+      "top20_same_direction_in_B": "20/20"
+    },
+    {
+      "comparison": "P1_FullClinical_AllSamples_vs_P2_DropFlaggedSamples",
+      "n_common_genes": 23247,
+      "n_deg_P1_FullClinical_AllSamples": 198,
+      "n_deg_P2_DropFlaggedSamples": 189,
+      "n_shared": 185,
+      "only_in_P1_FullClinical_AllSamples": 13,
+      "only_in_P2_DropFlaggedSamples": 4,
+      "jaccard": 0.9158,
+      "lfc_pearson_r": 0.9994,
+      "lfc_spearman_rho": 0.9991,
+      "sign_flips_in_A_degs": 0,
+      "sign_flip_pct_in_A_degs": 0.0,
+      "top20_retained_in_B": "19/20",
+      "top20_same_direction_in_B": "20/20"
+    },
+    {
+      "comparison": "P1_FullClinical_AllSamples_vs_P3_SharedAgeOverlap",
+      "n_common_genes": 23247,
+      "n_deg_P1_FullClinical_AllSamples": 198,
+      "n_deg_P3_SharedAgeOverlap": 479,
+      "n_shared": 95,
+      "only_in_P1_FullClinical_AllSamples": 103,
+      "only_in_P3_SharedAgeOverlap": 384,
+      "jaccard": 0.1632,
+      "lfc_pearson_r": 0.7003,
+      "lfc_spearman_rho": 0.658,
+      "sign_flips_in_A_degs": 5,
+      "sign_flip_pct_in_A_degs": 2.53,
+      "top20_retained_in_B": "18/20",
+      "top20_same_direction_in_B": "20/20"
+    },
+    {
+      "comparison": "P1_FullClinical_AllSamples_vs_P4_DropCensoredAge",
+      "n_common_genes": 23247,
+      "n_deg_P1_FullClinical_AllSamples": 198,
+      "n_deg_P4_DropCensoredAge": 186,
+      "n_shared": 173,
+      "only_in_P1_FullClinical_AllSamples": 25,
+      "only_in_P4_DropCensoredAge": 13,
+      "jaccard": 0.8199,
+      "lfc_pearson_r": 0.996,
+      "lfc_spearman_rho": 0.9944,
+      "sign_flips_in_A_degs": 0,
+      "sign_flip_pct_in_A_degs": 0.0,
+      "top20_retained_in_B": "19/20",
+      "top20_same_direction_in_B": "20/20"
+    },
+    {
+      "comparison": "P1_FullClinical_AllSamples_vs_P5_AdjustCellComp_Plasmablasts",
+      "n_common_genes": 23247,
+      "n_deg_P1_FullClinical_AllSamples": 198,
+      "n_deg_P5_AdjustCellComp_Plasmablasts": 181,
+      "n_shared": 132,
+      "only_in_P1_FullClinical_AllSamples": 66,
+      "only_in_P5_AdjustCellComp_Plasmablasts": 49,
+      "jaccard": 0.5344,
+      "lfc_pearson_r": 0.924,
+      "lfc_spearman_rho": 0.9179,
+      "sign_flips_in_A_degs": 3,
+      "sign_flip_pct_in_A_degs": 1.52,
+      "top20_retained_in_B": "15/20",
+      "top20_same_direction_in_B": "20/20"
+    }
+  ],
+  "cell_composition_audit": {
+    "status": "COMPLETED",
+    "dominant_compartment_shift": "Plasmablasts",
+    "dominant_p": 4.0276776244128726e-07,
+    "leave_one_gene_out_decircularized_markers": [
+      "MZB1(ENSG00000170476)",
+      "JCHAIN(ENSG00000132465)",
+      "IGHG1(ENSG00000211896)",
+      "SEC11C(ENSG00000166562)"
+    ],
+    "compartment_tests": {
+      "Antiviral / ISG": {
+        "mean_diff_case_minus_ctrl": -0.834,
+        "mannwhitney_p": 2.7608911828046047e-06
+      },
+      "Monocytes": {
+        "mean_diff_case_minus_ctrl": -0.261,
+        "mannwhitney_p": 0.0032267701843996213
+      },
+      "Neutrophils": {
+        "mean_diff_case_minus_ctrl": -0.548,
+        "mannwhitney_p": 0.0011516549580687493
+      },
+      "Plasmablasts": {
+        "mean_diff_case_minus_ctrl": 1.001,
+        "mannwhitney_p": 4.0276776244128726e-07
+      },
+      "T-Cells": {
+        "mean_diff_case_minus_ctrl": 0.714,
+        "mannwhitney_p": 2.509267162071493e-07
+      }
+    }
+  },
+  "top25_verdict_counts": {
+    "CELL_COMP_DEPENDENT": 17,
+    "FRAGILE": 10,
+    "ROBUST": 6,
+    "ARTIFACT_OR_CONFOUNDED": 2
+  }
+}
