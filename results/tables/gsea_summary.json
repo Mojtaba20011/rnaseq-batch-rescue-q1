@@ -1,0 +1,74 @@
+{
+  "n_perm": 10000,
+  "perm_p_floor": 0.0001,
+  "ranking_metric": "signed Wald stat",
+  "gene_set_library": "MSigDB_Hallmark_2020",
+  "seed": 42,
+  "model_c_n_samples": 91,
+  "n_genes_ranked_B": 19844,
+  "n_genes_ranked_C": 19844,
+  "n_terms_tested": 50,
+  "sig_pathways_B": 35,
+  "sig_pathways_C": 32,
+  "conserved_sig_pathways": 26,
+  "modelB_only_sig": 9,
+  "modelC_only_sig": 6,
+  "direction_concordant_terms": 40,
+  "direction_concordance_pct": 80.0,
+  "nes_pearson_r": 0.7959,
+  "nes_spearman_rho": 0.7853,
+  "top_positive_modelC": [
+    {
+      "Term": "Myc Targets V1",
+      "NES": 3.28,
+      "FDR": 0.0
+    },
+    {
+      "Term": "E2F Targets",
+      "NES": 3.273,
+      "FDR": 0.0
+    },
+    {
+      "Term": "Myc Targets V2",
+      "NES": 2.558,
+      "FDR": 0.0
+    },
+    {
+      "Term": "G2-M Checkpoint",
+      "NES": 2.544,
+      "FDR": 0.0
+    },
+    {
+      "Term": "Oxidative Phosphorylation",
+      "NES": 2.317,
+      "FDR": 0.0
+    }
+  ],
+  "top_negative_modelC": [
+    {
+      "Term": "Complement",
+      "NES": -2.421,
+      "FDR": 0.0
+    },
+    {
+      "Term": "TNF-alpha Signaling via NF-kB",
+      "NES": -2.71,
+      "FDR": 0.0
+    },
+    {
+      "Term": "IL-6/JAK/STAT3 Signaling",
+      "NES": -2.802,
+      "FDR": 0.0
+    },
+    {
+      "Term": "Inflammatory Response",
+      "NES": -2.839,
+      "FDR": 0.0
+    },
+    {
+      "Term": "Interferon Gamma Response",
+      "NES": -3.502,
+      "FDR": 0.0
+    }
+  ]
+}
