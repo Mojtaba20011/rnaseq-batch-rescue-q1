@@ -13,6 +13,7 @@ Outputs:
   - results/figures/fig5_sexcheck_and_clinical_hypothesis.png (+ .svg)
 """
 
+import argparse
 import inspect
 import json
 from pathlib import Path
@@ -94,6 +95,10 @@ def p_to_stars(p: float) -> str:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--replot", action="store_true", help="Load saved Model C CSV and regenerate Figure 5 only.")
+    args = parser.parse_args()
+
     TABLES_DIR.mkdir(parents=True, exist_ok=True)
     FIGS_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -203,10 +208,15 @@ def main() -> None:
     # ------------------------------------------------------------------
     # Part C: Model C (Full Clinical Hypothesis Model, n=93 Clean Cohort)
     # ------------------------------------------------------------------
-    print(f"\n[DESEQ2] Running Model C (n={len(meta_c)}): ~ batch + sex_inferred + age_z + condition ...")
-    model_c = run_deseq2_model_c(counts_c, meta_c).merge(sym_df, on="ensembl_id", how="left")
-    model_c["symbol"] = model_c["symbol"].fillna(model_c["ensembl_id"])
-    model_c.sort_values("padj").to_csv(TABLES_DIR / "deseq2_clinical_modelC_results.csv", index=False)
+    model_c_csv = TABLES_DIR / "deseq2_clinical_modelC_results.csv"
+    if args.replot and model_c_csv.exists():
+        print("[REPLOT] Loading saved Model C table...")
+        model_c = pd.read_csv(model_c_csv)
+    else:
+        print(f"\n[DESEQ2] Running Model C (n={len(meta_c)}): ~ batch + sex_inferred + age_z + condition ...")
+        model_c = run_deseq2_model_c(counts_c, meta_c).merge(sym_df, on="ensembl_id", how="left")
+        model_c["symbol"] = model_c["symbol"].fillna(model_c["ensembl_id"])
+        model_c.sort_values("padj").to_csv(model_c_csv, index=False)
 
     # Compare Model B vs Model C
     merged = model_b[["ensembl_id", "symbol", "log2FoldChange", "padj"]].merge(
@@ -319,8 +329,9 @@ def main() -> None:
         },
         "immune_signatures": sig_stats,
     }
-    with open(TABLES_DIR / "clinical_hypothesis_summary.json", "w", encoding="utf-8") as fh:
-        json.dump(summary, fh, indent=2)
+    if not args.replot:
+        with open(TABLES_DIR / "clinical_hypothesis_summary.json", "w", encoding="utf-8") as fh:
+            json.dump(summary, fh, indent=2)
 
     # ------------------------------------------------------------------
     # Part E: Build Q1 Figure 5 (2x2 Multi-Panel)
@@ -477,12 +488,12 @@ def main() -> None:
     for i, sname in enumerate(order):
         stars = p_to_stars(sig_stats[sname]["p_value"])
         ax.text(i, ymax, stars, ha="center", va="bottom", fontsize=9.5, fontweight="bold", color="#222222")
-    ax.set_ylim(sig_df_clean["score"].quantile(0.02) - 0.5, ymax + 0.55)
+    ax.set_ylim(sig_df_clean["score"].quantile(0.02) - 0.95, ymax + 0.55)
     ax.set_title(f"D. Whole-Blood Immune Signatures (Clean n={len(meta_c)})", loc="left", fontweight="bold", pad=10)
     ax.set_xlabel("")
     ax.set_ylabel("Mean Z-scored Expression")
     ax.tick_params(axis="x", rotation=18)
-    ax.legend(title="Condition", frameon=False, loc="lower left", fontsize=8)
+    ax.legend(title=None, frameon=True, facecolor="#FAFAFA", edgecolor="#E0E0E0", loc="lower center", ncol=2, fontsize=8.2)
 
     fig.suptitle(
         f"GSE161731 Sample-Swap Audit (n={len(meta)}) & Clean Clinical Model C Validation (n={len(meta_c)})",

@@ -12,6 +12,7 @@ Outputs:
   - results/figures/fig3_top_degs_heatmap.png (+ .svg)
 """
 
+import argparse
 import inspect
 from pathlib import Path
 
@@ -120,6 +121,10 @@ def label_volcano(ax, df: pd.DataFrame, title: str, subtitle: str) -> None:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--replot", action="store_true", help="Load existing DESeq2 CSV tables and regenerate figures only.")
+    args = parser.parse_args()
+
     TABLES_DIR.mkdir(parents=True, exist_ok=True)
     FIGS_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -128,13 +133,20 @@ def main() -> None:
     sym_df = pd.read_csv(PROC_DIR / "ensembl_to_symbol.csv")
     counts = counts.loc[:, meta.index]
 
-    print("[DESEQ2] Running Model A (Naive): ~ condition ...")
-    naive = run_deseq2(counts, meta, use_batch=False).merge(sym_df, on="ensembl_id", how="left")
-    naive["symbol"] = naive["symbol"].fillna(naive["ensembl_id"])
+    naive_csv = TABLES_DIR / "deseq2_naive_results.csv"
+    rescued_csv = TABLES_DIR / "deseq2_rescued_results.csv"
+    if args.replot and naive_csv.exists() and rescued_csv.exists():
+        print("[REPLOT] Loading saved DESeq2 tables (Model A & Model B)...")
+        naive = pd.read_csv(naive_csv)
+        rescued = pd.read_csv(rescued_csv)
+    else:
+        print("[DESEQ2] Running Model A (Naive): ~ condition ...")
+        naive = run_deseq2(counts, meta, use_batch=False).merge(sym_df, on="ensembl_id", how="left")
+        naive["symbol"] = naive["symbol"].fillna(naive["ensembl_id"])
 
-    print("[DESEQ2] Running Model B (Batch-Rescued): ~ batch + condition ...")
-    rescued = run_deseq2(counts, meta, use_batch=True).merge(sym_df, on="ensembl_id", how="left")
-    rescued["symbol"] = rescued["symbol"].fillna(rescued["ensembl_id"])
+        print("[DESEQ2] Running Model B (Batch-Rescued): ~ batch + condition ...")
+        rescued = run_deseq2(counts, meta, use_batch=True).merge(sym_df, on="ensembl_id", how="left")
+        rescued["symbol"] = rescued["symbol"].fillna(rescued["ensembl_id"])
 
     # Classify DEGs
     n_sig = (naive["padj"].fillna(1.0) < PADJ_CUTOFF) & (naive["log2FoldChange"].abs().fillna(0.0) >= LFC_CUTOFF)
@@ -157,33 +169,34 @@ def main() -> None:
             return "rescued_only_recovered"
         return "not_sig"
 
-    rescued["model_comparison"] = rescued["ensembl_id"].map(tag_status)
-    naive["model_comparison"] = naive["ensembl_id"].map(tag_status)
+    if not args.replot:
+        rescued["model_comparison"] = rescued["ensembl_id"].map(tag_status)
+        naive["model_comparison"] = naive["ensembl_id"].map(tag_status)
 
-    naive.sort_values("padj").to_csv(TABLES_DIR / "deseq2_naive_results.csv", index=False)
-    rescued.sort_values("padj").to_csv(TABLES_DIR / "deseq2_rescued_results.csv", index=False)
+        naive.sort_values("padj").to_csv(naive_csv, index=False)
+        rescued.sort_values("padj").to_csv(rescued_csv, index=False)
 
-    summary = pd.DataFrame(
-        [
-            {"metric": "total_genes_tested", "value": int(len(rescued))},
-            {"metric": "naive_total_degs", "value": int(len(naive_set))},
-            {"metric": "naive_up", "value": int(((naive["padj"].fillna(1) < PADJ_CUTOFF) & (naive["log2FoldChange"].fillna(0) >= LFC_CUTOFF)).sum())},
-            {"metric": "naive_down", "value": int(((naive["padj"].fillna(1) < PADJ_CUTOFF) & (naive["log2FoldChange"].fillna(0) <= -LFC_CUTOFF)).sum())},
-            {"metric": "rescued_total_degs", "value": int(len(rescued_set))},
-            {"metric": "rescued_up", "value": int(((rescued["padj"].fillna(1) < PADJ_CUTOFF) & (rescued["log2FoldChange"].fillna(0) >= LFC_CUTOFF)).sum())},
-            {"metric": "rescued_down", "value": int(((rescued["padj"].fillna(1) < PADJ_CUTOFF) & (rescued["log2FoldChange"].fillna(0) <= -LFC_CUTOFF)).sum())},
-            {"metric": "shared_degs", "value": int(len(shared))},
-            {"metric": "naive_only_removed", "value": int(len(naive_only))},
-            {"metric": "naive_only_lost_padj", "value": int((rescued.loc[rescued["ensembl_id"].isin(naive_only), "padj"].fillna(1.0) >= PADJ_CUTOFF).sum())},
-            {"metric": "rescued_only_recovered", "value": int(len(rescued_only))},
-            {"metric": "rescued_only_gained_padj", "value": int((naive.loc[naive["ensembl_id"].isin(rescued_only), "padj"].fillna(1.0) >= PADJ_CUTOFF).sum())},
-            {"metric": "jaccard_index", "value": round(float(jaccard), 4)},
-            {"metric": "rescued_median_abs_lfc", "value": round(float(rescued.loc[r_sig, "log2FoldChange"].abs().median()) if r_sig.any() else 0.0, 3)},
-        ]
-    )
-    summary.to_csv(TABLES_DIR / "model_comparison_summary.csv", index=False)
-    print("\n[COMPARISON SUMMARY]")
-    print(summary.to_string(index=False))
+        summary = pd.DataFrame(
+            [
+                {"metric": "total_genes_tested", "value": int(len(rescued))},
+                {"metric": "naive_total_degs", "value": int(len(naive_set))},
+                {"metric": "naive_up", "value": int(((naive["padj"].fillna(1) < PADJ_CUTOFF) & (naive["log2FoldChange"].fillna(0) >= LFC_CUTOFF)).sum())},
+                {"metric": "naive_down", "value": int(((naive["padj"].fillna(1) < PADJ_CUTOFF) & (naive["log2FoldChange"].fillna(0) <= -LFC_CUTOFF)).sum())},
+                {"metric": "rescued_total_degs", "value": int(len(rescued_set))},
+                {"metric": "rescued_up", "value": int(((rescued["padj"].fillna(1) < PADJ_CUTOFF) & (rescued["log2FoldChange"].fillna(0) >= LFC_CUTOFF)).sum())},
+                {"metric": "rescued_down", "value": int(((rescued["padj"].fillna(1) < PADJ_CUTOFF) & (rescued["log2FoldChange"].fillna(0) <= -LFC_CUTOFF)).sum())},
+                {"metric": "shared_degs", "value": int(len(shared))},
+                {"metric": "naive_only_removed", "value": int(len(naive_only))},
+                {"metric": "naive_only_lost_padj", "value": int((rescued.loc[rescued["ensembl_id"].isin(naive_only), "padj"].fillna(1.0) >= PADJ_CUTOFF).sum())},
+                {"metric": "rescued_only_recovered", "value": int(len(rescued_only))},
+                {"metric": "rescued_only_gained_padj", "value": int((naive.loc[naive["ensembl_id"].isin(rescued_only), "padj"].fillna(1.0) >= PADJ_CUTOFF).sum())},
+                {"metric": "jaccard_index", "value": round(float(jaccard), 4)},
+                {"metric": "rescued_median_abs_lfc", "value": round(float(rescued.loc[r_sig, "log2FoldChange"].abs().median()) if r_sig.any() else 0.0, 3)},
+            ]
+        )
+        summary.to_csv(TABLES_DIR / "model_comparison_summary.csv", index=False)
+        print("\n[COMPARISON SUMMARY]")
+        print(summary.to_string(index=False))
 
     # --- Figure 2: Side-by-side Volcano Plots ---
     plt.rcParams.update(
@@ -259,16 +272,20 @@ def main() -> None:
         yticklabels=True,
         dendrogram_ratio=(0.12, 0.14),
         colors_ratio=0.032,
-        cbar_pos=(0.02, 0.80, 0.025, 0.14),
+        cbar_pos=(0.02, 0.72, 0.020, 0.105),
         cbar_kws={"label": "Row Z-score\nlog₂(CPM+1)"},
     )
+    g.fig.subplots_adjust(top=0.84, left=0.14)
+    g.cax.set_position([0.025, 0.725, 0.018, 0.105])
+    g.cax.tick_params(labelsize=8.0)
+    g.cax.set_ylabel("Row Z-score\nlog₂(CPM+1)", fontsize=8.5, labelpad=4)
     g.ax_heatmap.set_ylabel("")
     g.ax_heatmap.tick_params(axis="y", labelsize=8.0)
     g.fig.suptitle(
         "Top 35 Batch-Rescued DEGs: COVID-19 vs. Seasonal CoV (GSE161731)",
-        fontsize=12.5,
+        fontsize=13,
         fontweight="bold",
-        y=0.99,
+        y=0.97,
     )
 
     # Custom legend for Condition and Batch bars
@@ -279,13 +296,13 @@ def main() -> None:
         Patch(facecolor=batch_palette["Batch_1"], label="Batch_1"),
         Patch(facecolor=batch_palette["Batch_2"], label="Batch_2"),
     ]
-    g.ax_col_dendrogram.legend(
+    g.fig.legend(
         handles=legend_handles,
-        loc="center",
+        loc="upper center",
         ncol=4,
-        bbox_to_anchor=(0.5, 1.18),
+        bbox_to_anchor=(0.54, 0.925),
         frameon=False,
-        fontsize=9,
+        fontsize=9.5,
     )
 
     g.fig.savefig(FIGS_DIR / "fig3_top_degs_heatmap.png", dpi=300, bbox_inches="tight")
