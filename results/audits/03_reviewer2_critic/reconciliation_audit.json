@@ -24,7 +24,7 @@
       "results/figures/fig4_pathway_enrichment_dotplot.svg": "ba290ad5b4a29a6414f802f605e6a5adb797cb8174b3c9a7c5e269143d2ffe42",
       "results/figures/fig5_sexcheck_and_clinical_hypothesis.png": "324def2a27eeb68f9b8f7b47a3bfbd297191356f7ffc8ba9f06595f7c5806f93",
       "results/figures/fig5_sexcheck_and_clinical_hypothesis.svg": "84a201a6068b0b5f361f0ec0e4da655c63a780a7c9ba418983137c78f0939648",
-      "results/report.html": "834ccb3a8e4474fc736decc1836620e83a68110916fc9b562163260ce231c9b9",
+      "results/report.html": "74ad11a1e18d97f4a0090fe511786ae01801e3d118fc4aa37658880b61c75f00",
       "results/tables/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "results/tables/audit_summary.json": "06a44208991c81d1634c38b39e693bc2a360017ac4c75338b124cb3d3e03454c",
       "results/tables/clinical_hypothesis_summary.json": "251ab447a4b29b45ac449db918b7cc0e3f93878fb27f06d79f008d616f30731c",
@@ -45,7 +45,7 @@
       "src/03_deseq2_comparison.py": "857e14258ee27c296336a36b538b6eb25fd382938425cff953d5b59f95984b3a",
       "src/04_pathway_enrichment.py": "f806b8e5097e4554abe3122491c4ae2f27ba12ee8471024934dde753a5429c6b",
       "src/04b_clinical_hypothesis_and_sexcheck.py": "2aacf0f79fc4c280e059cd1c988ed7c33bfd427398ad09c67f7d8157bbe2ebc7",
-      "src/05_build_report.py": "6cb2258514c47edb9d4a4e029422791d25b83ca9841aa84ffc927e51ad291fe4"
+      "src/05_build_report.py": "0833d7dbef39e7d70a11c3dec0efe009c7aeccd8c1a256f29a74514bae9729c6"
     },
     "unresolved_blockers": 0
   },
@@ -168,7 +168,7 @@
     "results/figures/fig4_pathway_enrichment_dotplot.svg": "ba290ad5b4a29a6414f802f605e6a5adb797cb8174b3c9a7c5e269143d2ffe42",
     "results/figures/fig5_sexcheck_and_clinical_hypothesis.png": "324def2a27eeb68f9b8f7b47a3bfbd297191356f7ffc8ba9f06595f7c5806f93",
     "results/figures/fig5_sexcheck_and_clinical_hypothesis.svg": "84a201a6068b0b5f361f0ec0e4da655c63a780a7c9ba418983137c78f0939648",
-    "results/report.html": "834ccb3a8e4474fc736decc1836620e83a68110916fc9b562163260ce231c9b9",
+    "results/report.html": "74ad11a1e18d97f4a0090fe511786ae01801e3d118fc4aa37658880b61c75f00",
     "results/tables/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "results/tables/audit_summary.json": "06a44208991c81d1634c38b39e693bc2a360017ac4c75338b124cb3d3e03454c",
     "results/tables/clinical_hypothesis_summary.json": "251ab447a4b29b45ac449db918b7cc0e3f93878fb27f06d79f008d616f30731c",
@@ -189,7 +189,7 @@
     "src/03_deseq2_comparison.py": "857e14258ee27c296336a36b538b6eb25fd382938425cff953d5b59f95984b3a",
     "src/04_pathway_enrichment.py": "f806b8e5097e4554abe3122491c4ae2f27ba12ee8471024934dde753a5429c6b",
     "src/04b_clinical_hypothesis_and_sexcheck.py": "2aacf0f79fc4c280e059cd1c988ed7c33bfd427398ad09c67f7d8157bbe2ebc7",
-    "src/05_build_report.py": "6cb2258514c47edb9d4a4e029422791d25b83ca9841aa84ffc927e51ad291fe4"
+    "src/05_build_report.py": "0833d7dbef39e7d70a11c3dec0efe009c7aeccd8c1a256f29a74514bae9729c6"
   },
   "ground_truth_snapshots": {
     "audit_summary.json": {
