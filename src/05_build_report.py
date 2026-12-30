@@ -262,11 +262,11 @@ def main() -> None:
 
   code {{
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
-    font-size: 13.5px;
+    font-size: 0.92em;
     color: #222;
-    background: #f2f2f2;
-    border: solid 2px #d8d8d8;
-    padding: 0 4px;
+    background: transparent;
+    border: none;
+    padding: 0;
     text-shadow: none;
   }}
 
