@@ -2,7 +2,6 @@
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![PyDESeq2](https://img.shields.io/badge/Stats-PyDESeq2%20%7C%20Wald%20NB--GLM-0072B2)
-![Self-Audited](https://img.shields.io/badge/QA-Reviewer%20%232%20Self--Audited-009E73)
 ![Live Report](https://img.shields.io/badge/Report-GitHub%20Pages%20Live-228B22?logo=githubpages&logoColor=white)
 ![Hardware](https://img.shields.io/badge/Compute-Laptop--Friendly%20(~18m%20CPU)-E69F00)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
@@ -122,7 +121,7 @@ rnaseq-batch-rescue-q1/
 │   ├── STUDY_DESIGN.md          # Locked GSE161731 hypotheses, NB-GLM specs & limitations
 │   └── PIPELINE_SPEC.md         # Modular script specs (00–05) & verification gates
 ├── results/
-│   ├── audits/                  # Metadata forensics, LOGO perturbation matrix & Reviewer #2 critic
+│   ├── audits/                  # Metadata forensics & LOGO perturbation matrix
 │   ├── figures/                 # Publication-ready PNG (300 DPI) + vector SVG figures (Fig 1–5)
 │   ├── tables/                  # Model A/B/C DEGs, GSEA Model B/C + comparison, sex audit & JSONs
 │   └── report.html              # Standalone audited HTML report (live via GitHub Pages)
@@ -190,7 +189,6 @@ python run_pipeline.py
 - [Live Interactive HTML Report (GitHub Pages)](https://mojtaba20011.github.io/rnaseq-batch-rescue-q1/)
 - [Study Design & Statistical Methodology](docs/STUDY_DESIGN.md)
 - [Pipeline Specification & Verification Gates](docs/PIPELINE_SPEC.md)
-- [Reviewer #2 Self-Audit & Oral Defense Report](results/audits/03_reviewer2_critic/reviewer2_critic_report.md)
 
 ---
 
