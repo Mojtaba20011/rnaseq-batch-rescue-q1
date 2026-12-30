@@ -17,7 +17,7 @@
 
 ## Figure Format Audit (PNG + Vector)
 - `fig1_qc_pca_batch`: PNG=542.5 KB | SVG=True | PDF=False
-- `fig2_naive_vs_rescued_volcano`: PNG=616.3 KB | SVG=True | PDF=False
-- `fig3_top_degs_heatmap`: PNG=223.3 KB | SVG=True | PDF=False
+- `fig2_naive_vs_rescued_volcano`: PNG=615.2 KB | SVG=True | PDF=False
+- `fig3_top_degs_heatmap`: PNG=214.7 KB | SVG=True | PDF=False
 - `fig4_pathway_enrichment_dotplot`: PNG=636.6 KB | SVG=True | PDF=False
-- `fig5_sexcheck_and_clinical_hypothesis`: PNG=704.1 KB | SVG=True | PDF=False
+- `fig5_sexcheck_and_clinical_hypothesis`: PNG=701.4 KB | SVG=True | PDF=False
